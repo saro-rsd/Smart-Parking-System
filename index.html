@@ -475,6 +475,33 @@
             </div>
           </div>
         </div>
+
+        <!--Occupancy Chart / Mini-Card-->
+
+        <div class="row g-3 align-items-stretch">
+          <div class="col-12 col-lg-9">
+            <div class="card glass-surface rounded-4 shadow-sm h-100">
+              <div class="card-header bg-transparent border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2 py-3">
+                <h5 class="mb-0 fw-bold"><i class="bi bi-bar-chart-fill text-primary me-2"></i>Parking Occupancy Overview</h5>
+                <div class="d-flex flex-wrap gap-2">
+                  <select class="form-select form-select-sm" id="chartSiteFilter" style="width:auto;" onchange="updateOverviewChart()"></select>
+                  <select class="form-select form-select-sm" id="chartRangeFilter" style="width:auto;" onchange="updateOverviewChart()">
+                    <option value="24h">Last 24 Hours</option>
+                    <option value="7d">Last 7 Days</option>
+                  </select>
+                </div>
+              </div>
+              <div class="card-body">
+                <div style="height: 210px;">
+                  <canvas id="overviewOccupancyChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!--Compact Proportional System Status Card-->
+
+          
                         </div>
                       </div>
                     </div>
