@@ -219,30 +219,61 @@
               ></select>
             </div>
 
-            <nav aria-label="breadcrumb" class="d-none xl-d-block d-md-block ms-2">
-                <ol class="breadcrumb mb-0 small">
-                    <li class="breadcrumb-item text-secondary" id="bcClient">Nova Holdings</li>
-                    <li class="breadcrumb-item text-secondary" id="bcSite">Main Campus</li>
-                    <li class="breadcrumb-item active text-info fw-semibold" id="bcBuilding">Block A</li>
-                </ol>
+            <nav
+              aria-label="breadcrumb"
+              class="d-none xl-d-block d-md-block ms-2"
+            >
+              <ol class="breadcrumb mb-0 small">
+                <li class="breadcrumb-item text-secondary" id="bcClient">
+                  Nova Holdings
+                </li>
+                <li class="breadcrumb-item text-secondary" id="bcSite">
+                  Main Campus
+                </li>
+                <li
+                  class="breadcrumb-item active text-info fw-semibold"
+                  id="bcBuilding"
+                >
+                  Block A
+                </li>
+              </ol>
             </nav>
           </div>
 
           <div class="d-flex align-items-center gap-2 ms-auto">
-
             <!--Vehicle Number Plate Quick Search-->
-            <div class="input-group input-group-sm d-none d-sm-flex" style="width: 230px;">
-                <span class="input-group-text"><i class="bi bi-search"></i></span>
-            <input type="text" class="form-control" id="globalPlateSearch" placeholder="Search plate number..." oninput="onQuickPlateSearch(this.value)" />
+            <div
+              class="input-group input-group-sm d-none d-sm-flex"
+              style="width: 230px"
+            >
+              <span class="input-group-text"><i class="bi bi-search"></i></span>
+              <input
+                type="text"
+                class="form-control"
+                id="globalPlateSearch"
+                placeholder="Search plate number..."
+                oninput="onQuickPlateSearch(this.value)"
+              />
             </div>
 
-            <span class="badge bg-success-subtle text-success border border-success rounded-pill py-2 px-3 d-none d-md-inline-flex align-items-center gap-2"
-                role="button" data-bs-toggle="modal" data-bs-target="#apiSettingsModal" title="Click to toggle Live API / Sandbox">
-            <span class="pulse-dot"></span>
-            <span>System Online</span>
+            <span
+              class="badge bg-success-subtle text-success border border-success rounded-pill py-2 px-3 d-none d-md-inline-flex align-items-center gap-2"
+              role="button"
+              data-bs-toggle="modal"
+              data-bs-target="#apiSettingsModal"
+              title="Click to toggle Live API / Sandbox"
+            >
+              <span class="pulse-dot"></span>
+              <span>System Online</span>
             </span>
 
             <!--Quick Check-In-->
+            <button
+              class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold"
+              onclick="openCheckInModal()"
+            >
+              <i class="bi bi-plus-lg me-1"></i>Check-In
+            </button>
             
           </div>
         </div>
