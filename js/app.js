@@ -1112,3 +1112,132 @@ function openRegisterUserModal() {
     .join("");
   new bootstrap.Modal(document.getElementById("registerUserModal")).show();
 }
+
+async function handleRegisterUserSubmit(e) {
+  e.preventDefault();
+  await SmartParkingAPI.register({
+    clientId: Number(document.getElementById("regUserClientSelect").value),
+    fullName: document.getElementById("regUserName").value.trim(),
+    emailId: document.getElementById("regUserEmail").value.trim(),
+    password: document.getElementById("regUserPassword").value,
+  });
+  bootstrap.Modal.getInstance(
+    document.getElementById("registerUserModal"),
+  ).hide();
+  showToast("Operator registered.", "success");
+  refreshUI();
+}
+
+async function deleteUserAction(id) {
+  await SmartParkingAPI.deleteUserById(id);
+  showToast("Operator removed.", "info");
+  refreshUI();
+}
+
+async function handleOperatorLogin(e) {
+  e.preventDefault();
+  const emailId = document.getElementById("loginEmailInput").value.trim();
+  const res = await SmartParkingAPI.login({
+    emailId,
+    password: document.getElementById("loginPasswordInput").value,
+  });
+  const name = res.data?.fullName || emailId.split("@")[0];
+  document.getElementById("navUserName").textContent = name;
+  document.getElementById("navUserInitials").textContent = name
+    .slice(0, 2)
+    .toUpperCase();
+  bootstrap.Modal.getInstance(document.getElementById("loginModal")).hide();
+  showToast(`Signed in as ${name}`, "success");
+}
+
+/*API Configuration*/
+
+function syncSettingsUI() {
+    document.getElementById('liveModeSwitch').checked = Config.liveMode;
+    document.getElementById('apiBaseUrlField').value = Config.apiBase;
+    document.getElementById('sidebarModeBadge').textContent = Config.liveMode ? 'Live API' : 'Sandbox';
+    document.getElementById('miniStatusModeTitle').textContent = Config.liveMode
+      ? `Live API (${Config.apiBase})`
+      : 'Sandbox Demo Mode';
+  }
+
+  function saveApiConfiguration() {
+    Config.liveMode = document.getElementById('liveModeSwitch').checked;
+    Config.apiBase = document.getElementById('apiBaseUrlField').value.trim().replace(/\/$/, '');
+    localStorage.setItem('parkflow_bs5_live', Config.liveMode);
+    localStorage.setItem('parkflow_bs5_base', Config.apiBase);
+    syncSettingsUI();
+    bootstrap.Modal.getInstance(document.getElementById('apiSettingsModal')).hide();
+    showToast(Config.liveMode ? 'Switched to Live REST API Mode' : 'Switched to Sandbox Demo Mode', 'info');
+    refreshUI();
+  }
+
+  function resetSandboxData() {
+    DB = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    persistDB();
+    bootstrap.Modal.getInstance(document.getElementById('apiSettingsModal')).hide();
+    showToast('Demo dataset restored to defaults.', 'success');
+    refreshUI();
+  }
+
+
+  /*Charts & Reports*/
+
+  function initCharts() {
+    Chart.defaults.color = '#94a3b8';
+    Chart.defaults.borderColor = 'rgba(148, 163, 184, 0.14)';
+
+    const c1 = document.getElementById('overviewOccupancyChart');
+    if (c1) {
+      State.charts.overview = new Chart(c1, {
+        type: 'bar',
+        data: {
+          labels: ['12AM', '4AM', '8AM', '12PM', '4PM', '8PM', '12AM'],
+          datasets: [
+            {
+              type: 'line',
+              label: 'Occupancy %',
+              data: [35, 38, 68, 84, 92, 74, 48],
+              borderColor: '#3b82f6',
+              backgroundColor: '#3b82f6',
+              borderWidth: 3,
+              tension: 0.4
+            },
+            {
+              type: 'bar',
+              label: 'Available Spots',
+              data: [78, 74, 48, 32, 24, 42, 68],
+              backgroundColor: 'rgba(37, 99, 235, 0.35)',
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true, max: 100 } }
+        }
+      });
+    }
+
+    const c2 = document.getElementById('reportSiteChart');
+    if (c2) {
+      State.charts.sites = new Chart(c2, {
+        type: 'bar',
+        data: { labels: [], datasets: [] },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    }
+
+    const c3 = document.getElementById('reportDonutChart');
+    if (c3) {
+      State.charts.donut = new Chart(c3, {
+        type: 'doughnut',
+        data: {
+          labels: ['Available', 'Occupied', 'Inactive'],
+          datasets: [{ data: [0, 0, 0], backgroundColor: ['#10b981', '#f59e0b', '#64748b'], borderWidth: 0 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '65%' }
+      });
+    }
+  }
