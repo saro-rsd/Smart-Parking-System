@@ -638,8 +638,53 @@
                   ></select>
                 </div>
               </div>
+
+              <!--Status Filter Button Group-->
+              <div
+                class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3"
+              >
+                <div
+                  class="btn-group btn-group-sm"
+                  role="group"
+                  id="liveStatusFilterGroup"
+                >
+                  <button
+                    type="button"
+                    class="btn btn-primary active"
+                    data-status="ALL"
+                    onclick="setLiveBayFilter('ALL', this)"
+                  >
+                    All Bays
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-outline-success"
+                    data-status="AVAILABLE"
+                    onclick="setLiveBayFilter('AVAILABLE', this)"
+                  >
+                    Available
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-outline-warning"
+                    data-status="OCCUPIED"
+                    onclick="setLiveBayFilter('OCCUPIED', this)"
+                  >
+                    Occupied
+                  </button>
+                </div>
+                <span class="small text-secondary" id="liveFloorSummaryText"
+                  >Showing 20 bays</span
+                >
+              </div>
+
+              <!--Floor Bays Grid-->
+
+              <div class="row g-2" id="liveFloorBayCards"></div>
             </div>
           </div>
+
+          
         </section>
       </main>
     </div>
