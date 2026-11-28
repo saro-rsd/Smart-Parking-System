@@ -1142,237 +1142,491 @@
     <!--Modal 2: Vehicle Check-Out & Extra Charge-->
 
     <div class="modal fade" id="checkOutModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content glass-surface">
-        <div class="modal-header bg-warning text-dark">
-          <h5 class="modal-title fw-bold"><i class="bi bi-box-arrow-right me-2"></i>Process Vehicle Exit</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass-surface">
+          <div class="modal-header bg-warning text-dark">
+            <h5 class="modal-title fw-bold">
+              <i class="bi bi-box-arrow-right me-2"></i>Process Vehicle Exit
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <form onsubmit="handleCheckOutSubmit(event)">
+            <div class="modal-body">
+              <input type="hidden" id="coParkingId" />
+              <div class="alert alert-secondary mb-3">
+                <div class="d-flex justify-content-between">
+                  <span>Vehicle Plate:</span
+                  ><strong id="coPlateLabel">—</strong>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span>Bay Number:</span><strong id="coBayLabel">—</strong>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span>Parked Duration:</span
+                  ><strong id="coDurationLabel">—</strong>
+                </div>
+              </div>
+              <div class="mb-2">
+                <label class="form-label small fw-semibold"
+                  >Calculated Extra Charge (LKR)</label
+                >
+                <input
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  class="form-control fw-bold"
+                  id="coExtraChargeInput"
+                  required
+                />
+                <div class="form-text">
+                  Submits exit record to
+                  <code>POST /api/SmartParking/MarExit</code>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-outline-secondary rounded-pill"
+                data-bs-dismiss="modal"
+              >
+                Close
+              </button>
+              <button
+                type="submit"
+                class="btn btn-warning rounded-pill px-4 fw-bold"
+              >
+                Complete Exit
+              </button>
+            </div>
+          </form>
         </div>
-        <form onsubmit="handleCheckOutSubmit(event)">
+      </div>
+    </div>
+
+    <!--Modal 3: Add Site & Building-->
+
+    <div class="modal fade" id="siteModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass-surface">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold">Add Site &amp; Building</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <form onsubmit="handleAddSiteSubmit(event)">
+            <div class="modal-body">
+              <div class="mb-3">
+                <label class="form-label small fw-semibold"
+                  >Client Organization</label
+                >
+                <select
+                  class="form-select"
+                  id="siteClientSelect"
+                  required
+                ></select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Site Name *</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="siteNameInput"
+                  placeholder="e.g. Colombo World Trade Annex"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold"
+                  >Address / City *</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="siteCityInput"
+                  placeholder="e.g. Echelon Square, Colombo 01"
+                  required
+                />
+              </div>
+              <div class="mb-0">
+                <label class="form-label small fw-semibold"
+                  >Primary Building Name *</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="siteBuildingInput"
+                  value="Block A"
+                  required
+                />
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-outline-secondary rounded-pill"
+                data-bs-dismiss="modal"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-primary rounded-pill px-4">
+                Create Site
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!--Modal 4: Add Floor-->
+
+    <div class="modal fade" id="floorModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass-surface">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold">Add Parking Floor</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <form onsubmit="handleAddFloorSubmit(event)">
+            <div class="modal-body">
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Building *</label>
+                <select
+                  class="form-select"
+                  id="floorBuildingSelect"
+                  required
+                ></select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold"
+                  >Floor Label *</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="floorNameInput"
+                  placeholder="e.g. Floor 3"
+                  required
+                />
+              </div>
+              <div class="mb-0">
+                <label class="form-label small fw-semibold"
+                  >Total Parking Spots *</label
+                >
+                <input
+                  type="number"
+                  class="form-control"
+                  id="floorSpotsInput"
+                  min="5"
+                  max="100"
+                  value="20"
+                  required
+                />
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-outline-secondary rounded-pill"
+                data-bs-dismiss="modal"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-primary rounded-pill px-4">
+                Save Floor
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!--Modal 5: Add Client-->
+
+    <div
+      class="modal fade"
+      id="addClientModal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass-surface">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold">Register Parking Client</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <form onsubmit="handleAddClientSubmit(event)">
+            <div class="modal-body">
+              <div class="mb-3">
+                <label class="form-label small fw-semibold"
+                  >Company / Client Name *</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="newClientName"
+                  placeholder="e.g. Havelock City Mall"
+                  required
+                />
+              </div>
+              <div class="mb-0">
+                <label class="form-label small fw-semibold"
+                  >Operations Email *</label
+                >
+                <input
+                  type="email"
+                  class="form-control"
+                  id="newClientEmail"
+                  placeholder="parking@havelockcity.lk"
+                  required
+                />
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-outline-secondary rounded-pill"
+                data-bs-dismiss="modal"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-primary rounded-pill px-4">
+                Add Client
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!--Modal 6: Register User-->
+
+    <div
+      class="modal fade"
+      id="registerUserModal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass-surface">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold">Register Client Operator</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <form onsubmit="handleRegisterUserSubmit(event)">
+            <div class="modal-body">
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Client *</label>
+                <select
+                  class="form-select"
+                  id="regUserClientSelect"
+                  required
+                ></select>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Full Name *</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="regUserName"
+                  placeholder="e.g. Kasun Jayasuriya"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold"
+                  >Email Address *</label
+                >
+                <input
+                  type="email"
+                  class="form-control"
+                  id="regUserEmail"
+                  placeholder="kasun@novaholdings.lk"
+                  required
+                />
+              </div>
+              <div class="mb-0">
+                <label class="form-label small fw-semibold">Password *</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  id="regUserPassword"
+                  value="ParkFlow@2026"
+                  required
+                />
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-outline-secondary rounded-pill"
+                data-bs-dismiss="modal"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-primary rounded-pill px-4">
+                Register
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!--Modal 7: Operator Login-->
+
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass-surface">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold">
+              <i class="bi bi-shield-lock text-primary me-2"></i>Operator Sign
+              In
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <form onsubmit="handleOperatorLogin(event)">
+            <div class="modal-body">
+              <div class="mb-3">
+                <label class="form-label small fw-semibold"
+                  >Email / Username</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="loginEmailInput"
+                  value="sarosha@novaholdings.lk"
+                  required
+                />
+              </div>
+              <div class="mb-2">
+                <label class="form-label small fw-semibold">Password</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  id="loginPasswordInput"
+                  value="Admin@123"
+                  required
+                />
+              </div>
+              <small class="text-secondary"
+                >Calls <code>POST /api/SmartParking/login</code></small
+              >
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-outline-secondary rounded-pill"
+                data-bs-dismiss="modal"
+              >
+                Close
+              </button>
+              <button type="submit" class="btn btn-primary rounded-pill px-4">
+                Sign In
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!--Modal 8: API Mode & Backend Configuration-->
+    <div
+      class="modal fade"
+      id="apiSettingsModal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content glass-surface">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold">
+              <i class="bi bi-hdd-network text-success me-2"></i>FreeProject API
+              Configuration
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
           <div class="modal-body">
-            <input type="hidden" id="coParkingId" />
-            <div class="alert alert-secondary mb-3">
-              <div class="d-flex justify-content-between"><span>Vehicle Plate:</span><strong id="coPlateLabel">—</strong></div>
-              <div class="d-flex justify-content-between"><span>Bay Number:</span><strong id="coBayLabel">—</strong></div>
-              <div class="d-flex justify-content-between"><span>Parked Duration:</span><strong id="coDurationLabel">—</strong></div>
+            <div class="form-check form-switch mb-3">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="liveModeSwitch"
+              />
+              <label class="form-check-label fw-semibold" for="liveModeSwitch">
+                Enable Live ASP.NET Core REST API Mode
+              </label>
+              <div class="form-text">
+                Off = <strong>Sandbox Demo Mode</strong> (persisted in
+                <code>localStorage</code>). On = Live <code>fetch()</code> calls
+                to <code>/api/SmartParking</code>.
+              </div>
             </div>
-            <div class="mb-2">
-              <label class="form-label small fw-semibold">Calculated Extra Charge (LKR)</label>
-              <input type="number" step="0.01" min="0" class="form-control fw-bold" id="coExtraChargeInput" required />
-              <div class="form-text">Submits exit record to <code>POST /api/SmartParking/MarExit</code></div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">API Base URL</label>
+              <input
+                type="url"
+                class="form-control font-monospace"
+                id="apiBaseUrlField"
+                value="https://your-api-domain.com/api"
+              />
             </div>
+            <button
+              type="button"
+              class="btn btn-outline-warning btn-sm"
+              onclick="resetSandboxData()"
+            >
+              <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Demo
+              Dataset
+            </button>
           </div>
           <div class="modal-footer">
-            <button type="button" class="btn btn-outline-secondary rounded-pill" data-bs-dismiss="modal">Close</button>
-            <button type="submit" class="btn btn-warning rounded-pill px-4 fw-bold">Complete Exit</button>
+            <button
+              type="button"
+              class="btn btn-primary rounded-pill px-4"
+              onclick="saveApiConfiguration()"
+            >
+              Save Settings
+            </button>
           </div>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!--Modal 3: Add Site & Building-->
-
-  <div class="modal fade" id="siteModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content glass-surface">
-        <div class="modal-header">
-          <h5 class="modal-title fw-bold">Add Site &amp; Building</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <form onsubmit="handleAddSiteSubmit(event)">
-          <div class="modal-body">
-            <div class="mb-3">
-              <label class="form-label small fw-semibold">Client Organization</label>
-              <select class="form-select" id="siteClientSelect" required></select>
-            </div>
-             <div class="mb-3">
-              <label class="form-label small fw-semibold">Site Name *</label>
-              <input type="text" class="form-control" id="siteNameInput" placeholder="e.g. Colombo World Trade Annex" required />
-            </div>
-            <div class="mb-3">
-              <label class="form-label small fw-semibold">Address / City *</label>
-              <input type="text" class="form-control" id="siteCityInput" placeholder="e.g. Echelon Square, Colombo 01" required />
-            </div>
-            <div class="mb-0">
-              <label class="form-label small fw-semibold">Primary Building Name *</label>
-              <input type="text" class="form-control" id="siteBuildingInput" value="Block A" required />
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-outline-secondary rounded-pill" data-bs-dismiss="modal">Cancel</button>
-            <button type="submit" class="btn btn-primary rounded-pill px-4">Create Site</button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!--Modal 4: Add Floor-->
-
-  <div class="modal fade" id="floorModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content glass-surface">
-        <div class="modal-header">
-          <h5 class="modal-title fw-bold">Add Parking Floor</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <form onsubmit="handleAddFloorSubmit(event)">
-          <div class="modal-body">
-            <div class="mb-3">
-              <label class="form-label small fw-semibold">Building *</label>
-              <select class="form-select" id="floorBuildingSelect" required></select>
-            </div>
-            <div class="mb-3">
-              <label class="form-label small fw-semibold">Floor Label *</label>
-              <input type="text" class="form-control" id="floorNameInput" placeholder="e.g. Floor 3" required />
-            </div>
-            <div class="mb-0">
-              <label class="form-label small fw-semibold">Total Parking Spots *</label>
-              <input type="number" class="form-control" id="floorSpotsInput" min="5" max="100" value="20" required />
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-outline-secondary rounded-pill" data-bs-dismiss="modal">Cancel</button>
-            <button type="submit" class="btn btn-primary rounded-pill px-4">Save Floor</button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-
-
-  <!--Modal 5: Add Client-->
-
-<div class="modal fade" id="addClientModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content glass-surface">
-        <div class="modal-header">
-          <h5 class="modal-title fw-bold">Register Parking Client</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <form onsubmit="handleAddClientSubmit(event)">
-          <div class="modal-body">
-            <div class="mb-3">
-              <label class="form-label small fw-semibold">Company / Client Name *</label>
-              <input type="text" class="form-control" id="newClientName" placeholder="e.g. Havelock City Mall" required />
-            </div>
-            <div class="mb-0">
-              <label class="form-label small fw-semibold">Operations Email *</label>
-              <input type="email" class="form-control" id="newClientEmail" placeholder="parking@havelockcity.lk" required />
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-outline-secondary rounded-pill" data-bs-dismiss="modal">Cancel</button>
-            <button type="submit" class="btn btn-primary rounded-pill px-4">Add Client</button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <!--Modal 6: Register User-->
-
-<div class="modal fade" id="registerUserModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content glass-surface">
-        <div class="modal-header">
-          <h5 class="modal-title fw-bold">Register Client Operator</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <form onsubmit="handleRegisterUserSubmit(event)">
-          <div class="modal-body">
-            <div class="mb-3">
-              <label class="form-label small fw-semibold">Client *</label>
-              <select class="form-select" id="regUserClientSelect" required></select>
-            </div>
-            <div class="mb-3">
-              <label class="form-label small fw-semibold">Full Name *</label>
-              <input type="text" class="form-control" id="regUserName" placeholder="e.g. Kasun Jayasuriya" required />
-            </div>
-            <div class="mb-3">
-              <label class="form-label small fw-semibold">Email Address *</label>
-              <input type="email" class="form-control" id="regUserEmail" placeholder="kasun@novaholdings.lk" required />
-            </div>
-            <div class="mb-0">
-              <label class="form-label small fw-semibold">Password *</label>
-              <input type="password" class="form-control" id="regUserPassword" value="ParkFlow@2026" required />
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-outline-secondary rounded-pill" data-bs-dismiss="modal">Cancel</button>
-            <button type="submit" class="btn btn-primary rounded-pill px-4">Register</button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>  
-
-
-  <!--Modal 7: Operator Login-->
-
-  <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content glass-surface">
-        <div class="modal-header">
-          <h5 class="modal-title fw-bold"><i class="bi bi-shield-lock text-primary me-2"></i>Operator Sign In</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <form onsubmit="handleOperatorLogin(event)">
-          <div class="modal-body">
-            <div class="mb-3">
-              <label class="form-label small fw-semibold">Email / Username</label>
-              <input type="text" class="form-control" id="loginEmailInput" value="sarosha@novaholdings.lk" required />
-            </div>
-            <div class="mb-2">
-              <label class="form-label small fw-semibold">Password</label>
-              <input type="password" class="form-control" id="loginPasswordInput" value="Admin@123" required />
-            </div>
-            <small class="text-secondary">Calls <code>POST /api/SmartParking/login</code></small>
-          </div>
-          <div class="modal-footer">
-            <button type="button" class="btn btn-outline-secondary rounded-pill" data-bs-dismiss="modal">Close</button>
-            <button type="submit" class="btn btn-primary rounded-pill px-4">Sign In</button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-
-
-  <!--Modal 8: API Mode & Backend Configuration-->
-  <div class="modal fade" id="apiSettingsModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content glass-surface">
-        <div class="modal-header">
-          <h5 class="modal-title fw-bold"><i class="bi bi-hdd-network text-success me-2"></i>FreeProject API Configuration</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body">
-          <div class="form-check form-switch mb-3">
-            <input class="form-check-input" type="checkbox" id="liveModeSwitch" />
-            <label class="form-check-label fw-semibold" for="liveModeSwitch">
-              Enable Live ASP.NET Core REST API Mode
-            </label>
-            <div class="form-text">
-              Off = <strong>Sandbox Demo Mode</strong> (persisted in <code>localStorage</code>). On = Live <code>fetch()</code> calls to <code>/api/SmartParking</code>.
-            </div>
-          </div>
-          <div class="mb-3">
-            <label class="form-label small fw-semibold">API Base URL</label>
-            <input type="url" class="form-control font-monospace" id="apiBaseUrlField" value="https://your-api-domain.com/api" />
-          </div>
-          <button type="button" class="btn btn-outline-warning btn-sm" onclick="resetSandboxData()">
-            <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Demo Dataset
-          </button>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-primary rounded-pill px-4" onclick="saveApiConfiguration()">Save Settings</button>
         </div>
       </div>
     </div>
-  </div>
 
+    <!--Bootstrap Toast Container-->
+    <div
+      class="toast-container position-fixed bottom-0 end-0 p-3"
+      id="toastStack"
+    ></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/app.js"></script>
   </body>
 </html>
