@@ -820,6 +820,16 @@
                 <div class="col-12 col-md-3">
                 <input type="text" class="form-control form-control-sm" id="filterLogPlate" placeholder="Vehicle Number (e.g. WP CBA 1234)" oninput="renderVehicleLogs()" />
               </div>
+              <div class="col-6 col-md-2">
+                <select class="form-select form-select-sm" id="filterLogStatus" onchange="renderVehicleLogs()">
+                  <option value="ALL">All Statuses</option>
+                  <option value="Active">Active (In)</option>
+                  <option value="Completed">Completed (Out)</option>
+                </select>
+              </div>
+              <div class="col-6 col-md-2">
+                <input type="date" class="form-control form-control-sm" id="filterLogFrom" onchange="renderVehicleLogs()" />
+              </div>
 
 
             </div>
