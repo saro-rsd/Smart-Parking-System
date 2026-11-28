@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="assests/system-logo.png" />
+    <img src="assets/system-logo.png" alt="ParkEase Logo" id="logo-img" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ParkEas</title>
 
@@ -420,7 +420,6 @@
                                 id="ovBayRowTop"
                               ></div>
 
-
                               <!-- Center Roadway Lane -->
                               <div
                                 class="d-flex align-items-center justify-content-between px-3 py-2 my-2 rounded-3 bg-secondary bg-opacity-25 border border-secondary border-opacity-25"
@@ -438,7 +437,6 @@
                                 ></span>
                               </div>
 
-
                               <!-- Row 2: Bays 11-20 -->
                               <div
                                 class="lot-grid-row mt-3"
@@ -448,92 +446,157 @@
                           </div>
 
                           <!--Legend & Hint-->
-                          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3">
-                  <div class="d-flex align-items-center gap-3 small">
-                    <span><span class="badge text-bg-success me-1">&nbsp;</span>Available</span>
-                    <span><span class="badge text-bg-warning me-1">&nbsp;</span>Occupied</span>
-                    <span><span class="badge text-bg-secondary me-1">&nbsp;</span>Inactive</span>
-                  </div>
-                  <small class="text-secondary">
-                    <i class="bi bi-hand-index-thumb text-info me-1"></i>Click an Available bay to Check-In or an Occupied bay to Check-Out
-                  </small>
-                </div>
-              </div>
-            </div>
+                          <div
+                            class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3"
+                          >
+                            <div class="d-flex align-items-center gap-3 small">
+                              <span
+                                ><span class="badge text-bg-success me-1"
+                                  >&nbsp;</span
+                                >Available</span
+                              >
+                              <span
+                                ><span class="badge text-bg-warning me-1"
+                                  >&nbsp;</span
+                                >Occupied</span
+                              >
+                              <span
+                                ><span class="badge text-bg-secondary me-1"
+                                  >&nbsp;</span
+                                >Inactive</span
+                              >
+                            </div>
+                            <small class="text-secondary">
+                              <i
+                                class="bi bi-hand-index-thumb text-info me-1"
+                              ></i
+                              >Click an Available bay to Check-In or an Occupied
+                              bay to Check-Out
+                            </small>
+                          </div>
+                        </div>
+                      </div>
                     </div>
 
                     <!--Recent Vehicle Activity-->
-          <div class="col-12 col-lg-4">
-            <div class="card glass-surface rounded-4 shadow-sm h-100">
-              <div class="card-header bg-transparent border-bottom d-flex align-items-center justify-content-between py-3">
-                <h5 class="mb-0 fw-bold"><i class="bi bi-clock-history text-primary me-2"></i>Recent Vehicle Activity</h5>
-                <button class="btn btn-link btn-sm text-decoration-none p-0" onclick="navigateTo('logs')">View All &rarr;</button>
-              </div>
-              <div class="card-body p-0 d-flex flex-column">
-                <ul class="list-group list-group-flush flex-grow-1" id="recentActivityListGroup"></ul>
-              </div>
-            </div>
-          </div>
-        </div>
+                    <div class="col-12 col-lg-4">
+                      <div class="card glass-surface rounded-4 shadow-sm h-100">
+                        <div
+                          class="card-header bg-transparent border-bottom d-flex align-items-center justify-content-between py-3"
+                        >
+                          <h5 class="mb-0 fw-bold">
+                            <i class="bi bi-clock-history text-primary me-2"></i
+                            >Recent Vehicle Activity
+                          </h5>
+                          <button
+                            class="btn btn-link btn-sm text-decoration-none p-0"
+                            onclick="navigateTo('logs')"
+                          >
+                            View All &rarr;
+                          </button>
+                        </div>
+                        <div class="card-body p-0 d-flex flex-column">
+                          <ul
+                            class="list-group list-group-flush flex-grow-1"
+                            id="recentActivityListGroup"
+                          ></ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
 
-        <!--Occupancy Chart / Mini-Card-->
+                  <!--Occupancy Chart / Mini-Card-->
 
-        <div class="row g-3 align-items-stretch">
-          <div class="col-12 col-lg-9">
-            <div class="card glass-surface rounded-4 shadow-sm h-100">
-              <div class="card-header bg-transparent border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2 py-3">
-                <h5 class="mb-0 fw-bold"><i class="bi bi-bar-chart-fill text-primary me-2"></i>Parking Occupancy Overview</h5>
-                <div class="d-flex flex-wrap gap-2">
-                  <select class="form-select form-select-sm" id="chartSiteFilter" style="width:auto;" onchange="updateOverviewChart()"></select>
-                  <select class="form-select form-select-sm" id="chartRangeFilter" style="width:auto;" onchange="updateOverviewChart()">
-                    <option value="24h">Last 24 Hours</option>
-                    <option value="7d">Last 7 Days</option>
-                  </select>
-                </div>
-              </div>
-              <div class="card-body">
-                <div style="height: 210px;">
-                  <canvas id="overviewOccupancyChart"></canvas>
-                </div>
-              </div>
-            </div>
-          </div>
+                  <div class="row g-3 align-items-stretch">
+                    <div class="col-12 col-lg-9">
+                      <div class="card glass-surface rounded-4 shadow-sm h-100">
+                        <div
+                          class="card-header bg-transparent border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2 py-3"
+                        >
+                          <h5 class="mb-0 fw-bold">
+                            <i
+                              class="bi bi-bar-chart-fill text-primary me-2"
+                            ></i
+                            >Parking Occupancy Overview
+                          </h5>
+                          <div class="d-flex flex-wrap gap-2">
+                            <select
+                              class="form-select form-select-sm"
+                              id="chartSiteFilter"
+                              style="width: auto"
+                              onchange="updateOverviewChart()"
+                            ></select>
+                            <select
+                              class="form-select form-select-sm"
+                              id="chartRangeFilter"
+                              style="width: auto"
+                              onchange="updateOverviewChart()"
+                            >
+                              <option value="24h">Last 24 Hours</option>
+                              <option value="7d">Last 7 Days</option>
+                            </select>
+                          </div>
+                        </div>
+                        <div class="card-body">
+                          <div style="height: 210px">
+                            <canvas id="overviewOccupancyChart"></canvas>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
 
-          <!--Compact Proportional System Status Card-->
+                    <!--Compact Proportional System Status Card-->
 
-          <div class="col-12 col-lg-3">
-            <div class="card glass-surface rounded-4 shadow-sm h-100 border-success border-opacity-50">
-              <div class="card-body d-flex flex-column justify-content-between p-3">
-                <div class="d-flex align-items-center justify-content-between">
-                  <span class="badge bg-success-subtle text-success border border-success rounded-pill px-2 py-1 d-inline-flex align-items-center gap-1">
-                    <span class="pulse-dot"></span> System Online
-                  </span>
-                  <button class="btn btn-sm btn-outline-secondary py-0 px-2" data-bs-toggle="modal" data-bs-target="#apiSettingsModal" title="Configure API">
-                    <i class="bi bi-gear"></i>
-                  </button>
-                </div>
+                    <div class="col-12 col-lg-3">
+                      <div
+                        class="card glass-surface rounded-4 shadow-sm h-100 border-success border-opacity-50"
+                      >
+                        <div
+                          class="card-body d-flex flex-column justify-content-between p-3"
+                        >
+                          <div
+                            class="d-flex align-items-center justify-content-between"
+                          >
+                            <span
+                              class="badge bg-success-subtle text-success border border-success rounded-pill px-2 py-1 d-inline-flex align-items-center gap-1"
+                            >
+                              <span class="pulse-dot"></span> System Online
+                            </span>
+                            <button
+                              class="btn btn-sm btn-outline-secondary py-0 px-2"
+                              data-bs-toggle="modal"
+                              data-bs-target="#apiSettingsModal"
+                              title="Configure API"
+                            >
+                              <i class="bi bi-gear"></i>
+                            </button>
+                          </div>
 
-                <div class="my-2">
-                  <div class="fw-semibold text-white small" id="miniStatusModeTitle">Sandbox Demo Mode</div>
-                  <p class="text-secondary mb-0" style="font-size: 0.78rem;">
-                    All REST controllers &amp; bay telemetry active.
-                  </p>
-                </div>
-                
-
+                          <div class="my-2">
+                            <div
+                              class="fw-semibold text-white small"
+                              id="miniStatusModeTitle"
+                            >
+                              Sandbox Demo Mode
+                            </div>
+                            <p
+                              class="text-secondary mb-0"
+                              style="font-size: 0.78rem"
+                            >
+                              All REST controllers &amp; bay telemetry active.
+                            </p>
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
-                
               </section>
             </main>
           </div>
         </div>
       </nav>
     </div>
-    
 
     <script src="js/app.js"></script>
   </body>
