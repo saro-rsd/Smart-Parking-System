@@ -862,11 +862,46 @@
             </div>
           </div>
         </div>
-
         </section>
 
 
+        <!--Reports-->
+        <section id="view-reports" class="app-section d-none">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <div>
+            <h4 class="mb-0 fw-bold">Parking Occupancy &amp; Extra Charge Analytics</h4>
+            <small class="text-secondary">Site utilization breakdown, peak hours &amp; downloadable CSV audit log</small>
+          </div>
+          <button class="btn btn-outline-info btn-sm rounded-pill px-3" onclick="downloadReportCSV()">
+            <i class="bi bi-download me-1"></i>Export CSV Report
+          </button>
+        </div>
 
+        <div class="row g-3 mb-4">
+            <div class="col-12 col-lg-7">
+            <div class="card glass-surface rounded-4 shadow-sm h-100">
+              <div class="card-header bg-transparent border-bottom py-3">
+                <h6 class="mb-0 fw-bold">Occupancy by Site &amp; Building</h6>
+              </div>
+              <div class="card-body">
+                <div style="height: 250px;"><canvas id="reportSiteChart"></canvas></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-5">
+            <div class="card glass-surface rounded-4 shadow-sm h-100">
+              <div class="card-header bg-transparent border-bottom py-3">
+                <h6 class="mb-0 fw-bold">Real-Time Bay Allocation</h6>
+              </div>
+              <div class="card-body">
+                <div style="height: 250px;"><canvas id="reportDonutChart"></canvas></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        </section>
 
 
 
