@@ -1241,3 +1241,65 @@ function syncSettingsUI() {
       });
     }
   }
+
+
+  function updateOverviewChart() {
+    if (!State.charts.overview) return;
+    const range = document.getElementById('chartRangeFilter').value;
+    if (range === '7d') {
+      State.charts.overview.data.labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      State.charts.overview.data.datasets[0].data = [72, 81, 86, 89, 94, 60, 45];
+      State.charts.overview.data.datasets[1].data = [44, 34, 28, 22, 16, 56, 72];
+    } else {
+      State.charts.overview.data.labels = ['12AM', '4AM', '8AM', '12PM', '4PM', '8PM', '12AM'];
+      State.charts.overview.data.datasets[0].data = [35, 38, 68, 84, 92, 74, 48];
+      State.charts.overview.data.datasets[1].data = [78, 74, 48, 32, 24, 42, 68];
+    }
+    State.charts.overview.update();
+  }
+
+  function updateReportsView() {
+    const tbody = document.getElementById('reportSummaryTbody');
+    const siteLabels = [];
+    const capData = [];
+    const occData = [];
+
+    tbody.innerHTML = DB.sites.map(site => {
+      const siteBldIds = DB.buildings.filter(b => b.siteId === site.siteId).map(b => b.buildingId);
+      const cap = DB.floors.filter(f => siteBldIds.includes(f.buildingId)).reduce((s, f) => s + f.totalSpots, 0);
+      const occ = DB.parkings.filter(p => p.siteId === site.siteId && p.status === 'Active').length;
+      const rev = DB.parkings.filter(p => p.siteId === site.siteId).reduce((s, p) => s + Number(p.extraCharge || 0), 0);
+      const pct = cap ? Math.round((occ / cap) * 100) : 0;
+
+      siteLabels.push(site.siteName);
+      capData.push(cap);
+      occData.push(occ);
+
+      return `
+        <tr>
+          <td class="fw-bold text-white">${site.siteName}</td>
+          <td>${cap}</td>
+          <td>${occ}</td>
+          <td><span class="badge text-bg-info">${pct}%</span></td>
+          <td class="text-success fw-semibold">LKR ${rev.toFixed(2)}</td>
+        </tr>
+      `;
+    }).join('');
+
+    if (State.charts.sites) {
+      State.charts.sites.data.labels = siteLabels;
+      State.charts.sites.data.datasets = [
+        { label: 'Total Spots', data: capData, backgroundColor: '#2563eb', borderRadius: 6 },
+        { label: 'Occupied', data: occData, backgroundColor: '#f59e0b', borderRadius: 6 }
+      ];
+      State.charts.sites.update();
+    }
+
+    if (State.charts.donut) {
+      const total = DB.floors.reduce((s, f) => s + f.totalSpots, 0);
+      const inact = DB.floors.reduce((s, f) => s + (f.inactiveSlots?.length || 0), 0);
+      const occ = DB.parkings.filter(p => p.status === 'Active').length;
+      State.charts.donut.data.datasets[0].data = [Math.max(0, total - occ - inact), occ, inact];
+      State.charts.donut.update();
+    }
+  }
