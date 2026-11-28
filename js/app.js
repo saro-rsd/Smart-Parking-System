@@ -1,287 +1,519 @@
 const DEFAULT_DATA = {
-    clients: [
-      { clientId: 1, clientName: 'Nova Holdings', email: 'ops@novaholdings.lk' },
-      { clientId: 2, clientName: 'Orion Tech Park', email: 'parking@orionpark.lk' }
-    ],
-    users: [
-      { userId: 101, clientId: 1, fullName: 'Sarosha Rashmika', emailId: 'sarosha@novaholdings.lk', role: 'Admin' },
-      { userId: 102, clientId: 1, fullName: 'Nimal Perera', emailId: 'nimal@novaholdings.lk', role: 'Gate Supervisor' },
-      { userId: 103, clientId: 2, fullName: 'Dilani Silva', emailId: 'dilani@orionpark.lk', role: 'Site Manager' }
-    ],
-    sites: [
-      { siteId: 1, clientId: 1, siteName: 'Main Campus', city: 'Colombo 03' },
-      { siteId: 2, clientId: 1, siteName: 'City Tower Annex', city: 'Colombo 02' },
-      { siteId: 3, clientId: 2, siteName: 'Orion Innovation Hub', city: 'Colombo 09' }
-    ],
-    buildings: [
-      { buildingId: 1, siteId: 1, buildingName: 'Block A' },
-      { buildingId: 2, siteId: 1, buildingName: 'Block B' },
-      { buildingId: 3, siteId: 2, buildingName: 'North Wing' },
-      { buildingId: 4, siteId: 3, buildingName: 'Tower 01' }
-    ],
-    floors: [
-      { floorId: 1, buildingId: 1, floorName: 'Floor 1', totalSpots: 20, inactiveSlots: [10, 14, 20] },
-      { floorId: 2, buildingId: 1, floorName: 'Floor 2', totalSpots: 20, inactiveSlots: [19, 20] },
-      { floorId: 3, buildingId: 2, floorName: 'Ground Floor', totalSpots: 40, inactiveSlots: [5, 18] },
-      { floorId: 4, buildingId: 3, floorName: 'Basement P1', totalSpots: 40, inactiveSlots: [1, 2] }
-    ],
-    parkings: [
-      { parkingId: 501, clientId: 1, siteId: 1, buildingId: 1, floorId: 1, spotNo: 3,  vehicleNo: 'WP CBA 1234', vehicleType: 'Car', inTime: '2026-11-28T18:15:00', outTime: null, extraCharge: 0, status: 'Active' },
-      { parkingId: 502, clientId: 1, siteId: 1, buildingId: 1, floorId: 1, spotNo: 7,  vehicleNo: 'WP AUD 5678', vehicleType: 'Car', inTime: '2026-11-28T16:10:00', outTime: '2026-11-28T18:32:00', extraCharge: 350, status: 'Completed' },
-      { parkingId: 503, clientId: 1, siteId: 1, buildingId: 1, floorId: 2, spotNo: 4,  vehicleNo: 'WP KAV 9012', vehicleType: 'EV',  inTime: '2026-11-28T17:40:00', outTime: null, extraCharge: 0, status: 'Active' },
-      { parkingId: 504, clientId: 1, siteId: 1, buildingId: 1, floorId: 1, spotNo: 12, vehicleNo: 'WP BKK 3456', vehicleType: 'Car', inTime: '2026-11-28T15:05:00', outTime: '2026-11-28T17:58:00', extraCharge: 250, status: 'Completed' },
-      { parkingId: 505, clientId: 1, siteId: 1, buildingId: 1, floorId: 2, spotNo: 9,  vehicleNo: 'WP JAY 7890', vehicleType: 'Car', inTime: '2026-11-28T17:50:00', outTime: null, extraCharge: 0, status: 'Active' },
-      { parkingId: 506, clientId: 1, siteId: 1, buildingId: 1, floorId: 1, spotNo: 17, vehicleNo: 'WP CAR 4410', vehicleType: 'Van', inTime: '2026-11-28T16:30:00', outTime: null, extraCharge: 0, status: 'Active' }
-    ]
-  };
+  clients: [
+    { clientId: 1, clientName: "Nova Holdings", email: "ops@novaholdings.lk" },
+    {
+      clientId: 2,
+      clientName: "Orion Tech Park",
+      email: "parking@orionpark.lk",
+    },
+  ],
+  users: [
+    {
+      userId: 101,
+      clientId: 1,
+      fullName: "Sarosha Rashmika",
+      emailId: "sarosha@novaholdings.lk",
+      role: "Admin",
+    },
+    {
+      userId: 102,
+      clientId: 1,
+      fullName: "Nimal Perera",
+      emailId: "nimal@novaholdings.lk",
+      role: "Gate Supervisor",
+    },
+    {
+      userId: 103,
+      clientId: 2,
+      fullName: "Dilani Silva",
+      emailId: "dilani@orionpark.lk",
+      role: "Site Manager",
+    },
+  ],
+  sites: [
+    { siteId: 1, clientId: 1, siteName: "Main Campus", city: "Colombo 03" },
+    {
+      siteId: 2,
+      clientId: 1,
+      siteName: "City Tower Annex",
+      city: "Colombo 02",
+    },
+    {
+      siteId: 3,
+      clientId: 2,
+      siteName: "Orion Innovation Hub",
+      city: "Colombo 09",
+    },
+  ],
+  buildings: [
+    { buildingId: 1, siteId: 1, buildingName: "Block A" },
+    { buildingId: 2, siteId: 1, buildingName: "Block B" },
+    { buildingId: 3, siteId: 2, buildingName: "North Wing" },
+    { buildingId: 4, siteId: 3, buildingName: "Tower 01" },
+  ],
+  floors: [
+    {
+      floorId: 1,
+      buildingId: 1,
+      floorName: "Floor 1",
+      totalSpots: 20,
+      inactiveSlots: [10, 14, 20],
+    },
+    {
+      floorId: 2,
+      buildingId: 1,
+      floorName: "Floor 2",
+      totalSpots: 20,
+      inactiveSlots: [19, 20],
+    },
+    {
+      floorId: 3,
+      buildingId: 2,
+      floorName: "Ground Floor",
+      totalSpots: 40,
+      inactiveSlots: [5, 18],
+    },
+    {
+      floorId: 4,
+      buildingId: 3,
+      floorName: "Basement P1",
+      totalSpots: 40,
+      inactiveSlots: [1, 2],
+    },
+  ],
+  parkings: [
+    {
+      parkingId: 501,
+      clientId: 1,
+      siteId: 1,
+      buildingId: 1,
+      floorId: 1,
+      spotNo: 3,
+      vehicleNo: "WP CBA 1234",
+      vehicleType: "Car",
+      inTime: "2026-11-28T18:15:00",
+      outTime: null,
+      extraCharge: 0,
+      status: "Active",
+    },
+    {
+      parkingId: 502,
+      clientId: 1,
+      siteId: 1,
+      buildingId: 1,
+      floorId: 1,
+      spotNo: 7,
+      vehicleNo: "WP AUD 5678",
+      vehicleType: "Car",
+      inTime: "2026-11-28T16:10:00",
+      outTime: "2026-11-28T18:32:00",
+      extraCharge: 350,
+      status: "Completed",
+    },
+    {
+      parkingId: 503,
+      clientId: 1,
+      siteId: 1,
+      buildingId: 1,
+      floorId: 2,
+      spotNo: 4,
+      vehicleNo: "WP KAV 9012",
+      vehicleType: "EV",
+      inTime: "2026-11-28T17:40:00",
+      outTime: null,
+      extraCharge: 0,
+      status: "Active",
+    },
+    {
+      parkingId: 504,
+      clientId: 1,
+      siteId: 1,
+      buildingId: 1,
+      floorId: 1,
+      spotNo: 12,
+      vehicleNo: "WP BKK 3456",
+      vehicleType: "Car",
+      inTime: "2026-11-28T15:05:00",
+      outTime: "2026-11-28T17:58:00",
+      extraCharge: 250,
+      status: "Completed",
+    },
+    {
+      parkingId: 505,
+      clientId: 1,
+      siteId: 1,
+      buildingId: 1,
+      floorId: 2,
+      spotNo: 9,
+      vehicleNo: "WP JAY 7890",
+      vehicleType: "Car",
+      inTime: "2026-11-28T17:50:00",
+      outTime: null,
+      extraCharge: 0,
+      status: "Active",
+    },
+    {
+      parkingId: 506,
+      clientId: 1,
+      siteId: 1,
+      buildingId: 1,
+      floorId: 1,
+      spotNo: 17,
+      vehicleNo: "WP CAR 4410",
+      vehicleType: "Van",
+      inTime: "2026-11-28T16:30:00",
+      outTime: null,
+      extraCharge: 0,
+      status: "Active",
+    },
+  ],
+};
 
-  function loadSandboxStore() {
-    const raw = localStorage.getItem('parkflow_bs5_db');
-    if (raw) {
-      try { return JSON.parse(raw); } catch (_) {}
+function loadSandboxStore() {
+  const raw = localStorage.getItem("parkflow_bs5_db");
+  if (raw) {
+    try {
+      return JSON.parse(raw);
+    } catch (_) {}
+  }
+  const clone = JSON.parse(JSON.stringify(DEFAULT_DATA));
+  localStorage.setItem("parkflow_bs5_db", JSON.stringify(clone));
+  return clone;
+}
+
+let DB = loadSandboxStore();
+const persistDB = () =>
+  localStorage.setItem("parkflow_bs5_db", JSON.stringify(DB));
+
+const Config = {
+  liveMode: localStorage.getItem("parkflow_bs5_live") === "true",
+  apiBase:
+    localStorage.getItem("parkflow_bs5_base") ||
+    "https://your-api-domain.com/api",
+};
+
+/*Rest API Connect*/
+
+class SmartParkingAPI {
+  static async request(method, endpoint, body = null) {
+    const opts = {
+      method,
+      headers: { "Content-Type": "application/json" },
+    };
+    if (body) opts.body = JSON.stringify(body);
+    const res = await fetch(`${Config.apiBase}${endpoint}`, opts);
+    if (!res.ok) throw new Error(`HTTP ${res.status}: Request failed`);
+    const payload = await res.json();
+    if (payload && typeof payload.result === "boolean") {
+      if (!payload.result)
+        throw new Error(payload.message || "Operation failed");
+      return payload;
     }
-    const clone = JSON.parse(JSON.stringify(DEFAULT_DATA));
-    localStorage.setItem('parkflow_bs5_db', JSON.stringify(clone));
-    return clone;
+    return { result: true, message: "OK", data: payload };
   }
 
-  let DB = loadSandboxStore();
-  const persistDB = () => localStorage.setItem('parkflow_bs5_db', JSON.stringify(DB));
-
-  const Config = {
-    liveMode: localStorage.getItem('parkflow_bs5_live') === 'true',
-    apiBase: localStorage.getItem('parkflow_bs5_base') || 'https://your-api-domain.com/api'
-  };
-
-  /*Rest API Connect*/
-
-
-  class SmartParkingAPI {
-    static async request(method, endpoint, body = null) {
-      const opts = {
-        method,
-        headers: { 'Content-Type': 'application/json' }
-      };
-      if (body) opts.body = JSON.stringify(body);
-      const res = await fetch(`${Config.apiBase}${endpoint}`, opts);
-      if (!res.ok) throw new Error(`HTTP ${res.status}: Request failed`);
-      const payload = await res.json();
-      if (payload && typeof payload.result === 'boolean') {
-        if (!payload.result) throw new Error(payload.message || 'Operation failed');
-        return payload;
-      }
-      return { result: true, message: 'OK', data: payload };
-    }
-
-    static async login(creds) {
-      if (Config.liveMode) return this.request('POST', '/SmartParking/login', creds);
-      return { result: true, message: 'Authenticated', data: { fullName: 'Sarosha Rashmika', emailId: creds.emailId, role: 'Admin' } };
-    }
-
-    static async register(user) {
-      if (Config.liveMode) return this.request('POST', '/SmartParking/register', user);
-      const created = { userId: Date.now(), role: 'Operator', ...user };
-      DB.users.push(created);
-      persistDB();
-      return { result: true, message: 'Operator registered', data: created };
-    }
-
-    static async deleteUserById(id) {
-      if (Config.liveMode) return this.request('DELETE', `/SmartParking/deleteUserById?id=${id}`);
-      DB.users = DB.users.filter(u => u.userId !== Number(id));
-      persistDB();
-      return { result: true, message: 'User deleted' };
-    }
-
-    static async addClient(client) {
-      if (Config.liveMode) return this.request('POST', '/SmartParking/AddClient', client);
-      const created = { clientId: Date.now(), ...client };
-      DB.clients.push(created);
-      persistDB();
-      return { result: true, message: 'Client created', data: created };
-    }
-
-    static async deleteClient(id) {
-      if (Config.liveMode) return this.request('POST', `/SmartParking/DeleteClient?id=${id}`);
-      DB.clients = DB.clients.filter(c => c.clientId !== Number(id));
-      persistDB();
-      return { result: true, message: 'Client removed' };
-    }
-
-    static async addClientSite(siteData) {
-      if (Config.liveMode) return this.request('POST', '/SmartParking/AddClientSite', siteData);
-      const siteId = Date.now();
-      DB.sites.push({ siteId, clientId: Number(siteData.clientId), siteName: siteData.siteName, city: siteData.city });
-      const bId = siteId + 1;
-      DB.buildings.push({ buildingId: bId, siteId, buildingName: siteData.buildingName });
-      DB.floors.push({ floorId: siteId + 2, buildingId: bId, floorName: 'Floor 1', totalSpots: 20, inactiveSlots: [] });
-      persistDB();
-      return { result: true, message: 'Site & building created' };
-    }
-
-    static async deleteSite(id) {
-      if (Config.liveMode) return this.request('POST', `/SmartParking/DeleteSite?id=${id}`);
-      DB.sites = DB.sites.filter(s => s.siteId !== Number(id));
-      persistDB();
-      return { result: true, message: 'Site deleted' };
-    }
-
-    static async addFloor(floorData) {
-      if (Config.liveMode) return this.request('POST', '/SmartParking/AddFloor', floorData);
-      DB.floors.push({
-        floorId: Date.now(),
-        buildingId: Number(floorData.buildingId),
-        floorName: floorData.floorName,
-        totalSpots: Number(floorData.totalSpots),
-        inactiveSlots: []
-      });
-      persistDB();
-      return { result: true, message: 'Floor created' };
-    }
-
-    static async deleteFloor(id) {
-      if (Config.liveMode) return this.request('POST', `/SmartParking/DeleteFloor?id=${id}`);
-      DB.floors = DB.floors.filter(f => f.floorId !== Number(id));
-      persistDB();
-      return { result: true, message: 'Floor deleted' };
-    }
-
-    static async addParking(entry) {
-      if (Config.liveMode) return this.request('POST', '/SmartParking/AddParking', entry);
-      const rec = {
-        parkingId: Date.now(),
-        ...entry,
-        inTime: new Date().toISOString(),
-        outTime: null,
-        extraCharge: 0,
-        status: 'Active'
-      };
-      DB.parkings.unshift(rec);
-      persistDB();
-      return { result: true, message: `Checked in ${rec.vehicleNo}`, data: rec };
-    }
-
-    static async marExit(exitPayload) {
-      if (Config.liveMode) return this.request('POST', '/SmartParking/MarExit', exitPayload);
-      const item = DB.parkings.find(p => p.parkingId === Number(exitPayload.parkingId));
-      if (item) {
-        item.outTime = new Date().toISOString();
-        item.extraCharge = Number(exitPayload.extraCharge || 0);
-        item.status = 'Completed';
-        persistDB();
-      }
-      return { result: true, message: 'Vehicle exit processed', data: item };
-    }
-
-    static async deleteParking(id) {
-      if (Config.liveMode) return this.request('POST', `/SmartParking/DeleteParking?id=${id}`);
-      DB.parkings = DB.parkings.filter(p => p.parkingId !== Number(id));
-      persistDB();
-      return { result: true, message: 'Parking record deleted' };
-    }
-
-    static async getAdminAllParkings(filters) {
-      if (Config.liveMode) return this.request('POST', '/SmartParking/GetAdminAllParkings', filters);
-      return { result: true, data: DB.parkings };
-    }
+  static async login(creds) {
+    if (Config.liveMode)
+      return this.request("POST", "/SmartParking/login", creds);
+    return {
+      result: true,
+      message: "Authenticated",
+      data: {
+        fullName: "Sarosha Rashmika",
+        emailId: creds.emailId,
+        role: "Admin",
+      },
+    };
   }
 
-  /*State & Navigation*/
+  static async register(user) {
+    if (Config.liveMode)
+      return this.request("POST", "/SmartParking/register", user);
+    const created = { userId: Date.now(), role: "Operator", ...user };
+    DB.users.push(created);
+    persistDB();
+    return { result: true, message: "Operator registered", data: created };
+  }
 
-  const State = {
-    siteId: 1,
-    buildingId: 1,
-    floorId: 1,
-    liveBayFilter: 'ALL',
-    previewFloorId: 1,
-    charts: {}
-  };
+  static async deleteUserById(id) {
+    if (Config.liveMode)
+      return this.request("DELETE", `/SmartParking/deleteUserById?id=${id}`);
+    DB.users = DB.users.filter((u) => u.userId !== Number(id));
+    persistDB();
+    return { result: true, message: "User deleted" };
+  }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    bindNavigationPills();
-    syncSettingsUI();
-    initCharts();
-    refreshUI();
+  static async addClient(client) {
+    if (Config.liveMode)
+      return this.request("POST", "/SmartParking/AddClient", client);
+    const created = { clientId: Date.now(), ...client };
+    DB.clients.push(created);
+    persistDB();
+    return { result: true, message: "Client created", data: created };
+  }
+
+  static async deleteClient(id) {
+    if (Config.liveMode)
+      return this.request("POST", `/SmartParking/DeleteClient?id=${id}`);
+    DB.clients = DB.clients.filter((c) => c.clientId !== Number(id));
+    persistDB();
+    return { result: true, message: "Client removed" };
+  }
+
+  static async addClientSite(siteData) {
+    if (Config.liveMode)
+      return this.request("POST", "/SmartParking/AddClientSite", siteData);
+    const siteId = Date.now();
+    DB.sites.push({
+      siteId,
+      clientId: Number(siteData.clientId),
+      siteName: siteData.siteName,
+      city: siteData.city,
+    });
+    const bId = siteId + 1;
+    DB.buildings.push({
+      buildingId: bId,
+      siteId,
+      buildingName: siteData.buildingName,
+    });
+    DB.floors.push({
+      floorId: siteId + 2,
+      buildingId: bId,
+      floorName: "Floor 1",
+      totalSpots: 20,
+      inactiveSlots: [],
+    });
+    persistDB();
+    return { result: true, message: "Site & building created" };
+  }
+
+  static async deleteSite(id) {
+    if (Config.liveMode)
+      return this.request("POST", `/SmartParking/DeleteSite?id=${id}`);
+    DB.sites = DB.sites.filter((s) => s.siteId !== Number(id));
+    persistDB();
+    return { result: true, message: "Site deleted" };
+  }
+
+  static async addFloor(floorData) {
+    if (Config.liveMode)
+      return this.request("POST", "/SmartParking/AddFloor", floorData);
+    DB.floors.push({
+      floorId: Date.now(),
+      buildingId: Number(floorData.buildingId),
+      floorName: floorData.floorName,
+      totalSpots: Number(floorData.totalSpots),
+      inactiveSlots: [],
+    });
+    persistDB();
+    return { result: true, message: "Floor created" };
+  }
+
+  static async deleteFloor(id) {
+    if (Config.liveMode)
+      return this.request("POST", `/SmartParking/DeleteFloor?id=${id}`);
+    DB.floors = DB.floors.filter((f) => f.floorId !== Number(id));
+    persistDB();
+    return { result: true, message: "Floor deleted" };
+  }
+
+  static async addParking(entry) {
+    if (Config.liveMode)
+      return this.request("POST", "/SmartParking/AddParking", entry);
+    const rec = {
+      parkingId: Date.now(),
+      ...entry,
+      inTime: new Date().toISOString(),
+      outTime: null,
+      extraCharge: 0,
+      status: "Active",
+    };
+    DB.parkings.unshift(rec);
+    persistDB();
+    return { result: true, message: `Checked in ${rec.vehicleNo}`, data: rec };
+  }
+
+  static async marExit(exitPayload) {
+    if (Config.liveMode)
+      return this.request("POST", "/SmartParking/MarExit", exitPayload);
+    const item = DB.parkings.find(
+      (p) => p.parkingId === Number(exitPayload.parkingId),
+    );
+    if (item) {
+      item.outTime = new Date().toISOString();
+      item.extraCharge = Number(exitPayload.extraCharge || 0);
+      item.status = "Completed";
+      persistDB();
+    }
+    return { result: true, message: "Vehicle exit processed", data: item };
+  }
+
+  static async deleteParking(id) {
+    if (Config.liveMode)
+      return this.request("POST", `/SmartParking/DeleteParking?id=${id}`);
+    DB.parkings = DB.parkings.filter((p) => p.parkingId !== Number(id));
+    persistDB();
+    return { result: true, message: "Parking record deleted" };
+  }
+
+  static async getAdminAllParkings(filters) {
+    if (Config.liveMode)
+      return this.request("POST", "/SmartParking/GetAdminAllParkings", filters);
+    return { result: true, data: DB.parkings };
+  }
+}
+
+/*State & Navigation*/
+
+const State = {
+  siteId: 1,
+  buildingId: 1,
+  floorId: 1,
+  liveBayFilter: "ALL",
+  previewFloorId: 1,
+  charts: {},
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  bindNavigationPills();
+  syncSettingsUI();
+  initCharts();
+  refreshUI();
+});
+
+function bindNavigationPills() {
+  document.querySelectorAll("[data-view]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      navigateTo(link.dataset.view);
+    });
+  });
+}
+
+function navigateTo(viewName) {
+  document
+    .querySelectorAll(".app-section")
+    .forEach((sec) => sec.classList.add("d-none"));
+  const activeSec = document.getElementById(`view-${viewName}`);
+  if (activeSec) activeSec.classList.remove("d-none");
+
+  document.querySelectorAll("[data-view]").forEach((link) => {
+    link.classList.toggle("active", link.dataset.view === viewName);
   });
 
-  function bindNavigationPills() {
-    document.querySelectorAll('[data-view]').forEach(link => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        navigateTo(link.dataset.view);
-      });
-    });
-  }
+  if (viewName === "reports") updateReportsView();
+}
 
-  function navigateTo(viewName) {
-    document.querySelectorAll('.app-section').forEach(sec => sec.classList.add('d-none'));
-    const activeSec = document.getElementById(`view-${viewName}`);
-    if (activeSec) activeSec.classList.remove('d-none');
+function refreshUI() {
+  syncHierarchySelectors();
+  updateKPIs();
+  renderOverviewBays();
+  renderRecentActivity();
+  initLiveFilters();
+  renderSitesGrid();
+  renderFloorsTable();
+  renderVehicleLogs();
+  updateReportsView();
+  renderClientsAndUsers();
+  document.getElementById("miniStatusSyncedTime").textContent =
+    new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
 
-    document.querySelectorAll('[data-view]').forEach(link => {
-      link.classList.toggle('active', link.dataset.view === viewName);
-    });
-
-    if (viewName === 'reports') updateReportsView();
-  }
-
-  function refreshUI() {
-    syncHierarchySelectors();
-    updateKPIs();
-    renderOverviewBays();
-    renderRecentActivity();
-    initLiveFilters();
-    renderSitesGrid();
-    renderFloorsTable();
-    renderVehicleLogs();
-    updateReportsView();
-    renderClientsAndUsers();
-    document.getElementById('miniStatusSyncedTime').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  }
-
-
-  /*Overview Dashboard Logic*/
+/*Overview Dashboard Logic*/
 
 function syncHierarchySelectors() {
-    const siteSel = document.getElementById('navSiteSelect');
-    siteSel.innerHTML = DB.sites.map(s =>
-      `<option value="${s.siteId}" ${s.siteId === State.siteId ? 'selected' : ''}>${s.siteName}</option>`
-    ).join('');
+  const siteSel = document.getElementById("navSiteSelect");
+  siteSel.innerHTML = DB.sites
+    .map(
+      (s) =>
+        `<option value="${s.siteId}" ${s.siteId === State.siteId ? "selected" : ""}>${s.siteName}</option>`,
+    )
+    .join("");
 
-    const site = DB.sites.find(s => s.siteId === State.siteId) || DB.sites[0];
-    State.siteId = site.siteId;
-    const client = DB.clients.find(c => c.clientId === site.clientId);
+  const site = DB.sites.find((s) => s.siteId === State.siteId) || DB.sites[0];
+  State.siteId = site.siteId;
+  const client = DB.clients.find((c) => c.clientId === site.clientId);
 
-    const blds = DB.buildings.filter(b => b.siteId === site.siteId);
-    if (!blds.some(b => b.buildingId === State.buildingId)) {
-      State.buildingId = blds[0]?.buildingId || 1;
-    }
-
-    const ovBld = document.getElementById('ovBuildingSelect');
-    ovBld.innerHTML = blds.map(b =>
-      `<option value="${b.buildingId}" ${b.buildingId === State.buildingId ? 'selected' : ''}>${b.buildingName}</option>`
-    ).join('');
-
-    const flrs = DB.floors.filter(f => f.buildingId === State.buildingId);
-    if (!flrs.some(f => f.floorId === State.floorId)) {
-      State.floorId = flrs[0]?.floorId || 1;
-    }
-
-    const ovFlr = document.getElementById('ovFloorSelect');
-    ovFlr.innerHTML = flrs.map(f =>
-      `<option value="${f.floorId}" ${f.floorId === State.floorId ? 'selected' : ''}>${f.floorName}</option>`
-    ).join('');
-
-    const curBld = blds.find(b => b.buildingId === State.buildingId);
-    const curFlr = flrs.find(f => f.floorId === State.floorId);
-
-    document.getElementById('bcClient').textContent = client ? client.clientName : 'Client';
-    document.getElementById('bcSite').textContent = site.siteName;
-    document.getElementById('bcBuilding').textContent = curBld ? curBld.buildingName : 'Block A';
-    document.getElementById('overviewLayoutHeading').textContent =
-      `Parking Layout – ${curBld ? curBld.buildingName : 'Block A'} (${curFlr ? curFlr.floorName : 'Floor 1'})`;
-
-    const chartSiteSel = document.getElementById('chartSiteFilter');
-    chartSiteSel.innerHTML = `<option value="ALL">All Sites</option>` +
-      DB.sites.map(s => `<option value="${s.siteId}">${s.siteName}</option>`).join('');
+  const blds = DB.buildings.filter((b) => b.siteId === site.siteId);
+  if (!blds.some((b) => b.buildingId === State.buildingId)) {
+    State.buildingId = blds[0]?.buildingId || 1;
   }
+
+  const ovBld = document.getElementById("ovBuildingSelect");
+  ovBld.innerHTML = blds
+    .map(
+      (b) =>
+        `<option value="${b.buildingId}" ${b.buildingId === State.buildingId ? "selected" : ""}>${b.buildingName}</option>`,
+    )
+    .join("");
+
+  const flrs = DB.floors.filter((f) => f.buildingId === State.buildingId);
+  if (!flrs.some((f) => f.floorId === State.floorId)) {
+    State.floorId = flrs[0]?.floorId || 1;
+  }
+
+  const ovFlr = document.getElementById("ovFloorSelect");
+  ovFlr.innerHTML = flrs
+    .map(
+      (f) =>
+        `<option value="${f.floorId}" ${f.floorId === State.floorId ? "selected" : ""}>${f.floorName}</option>`,
+    )
+    .join("");
+
+  const curBld = blds.find((b) => b.buildingId === State.buildingId);
+  const curFlr = flrs.find((f) => f.floorId === State.floorId);
+
+  document.getElementById("bcClient").textContent = client
+    ? client.clientName
+    : "Client";
+  document.getElementById("bcSite").textContent = site.siteName;
+  document.getElementById("bcBuilding").textContent = curBld
+    ? curBld.buildingName
+    : "Block A";
+  document.getElementById("overviewLayoutHeading").textContent =
+    `Parking Layout – ${curBld ? curBld.buildingName : "Block A"} (${curFlr ? curFlr.floorName : "Floor 1"})`;
+
+  const chartSiteSel = document.getElementById("chartSiteFilter");
+  chartSiteSel.innerHTML =
+    `<option value="ALL">All Sites</option>` +
+    DB.sites
+      .map((s) => `<option value="${s.siteId}">${s.siteName}</option>`)
+      .join("");
+}
+
+function onGlobalSiteChange(val) {
+  State.siteId = Number(val);
+  refreshUI();
+}
+
+function onOverviewBuildingChange() {
+  State.buildingId = Number(document.getElementById("ovBuildingSelect").value);
+  refreshUI();
+}
+
+function onQuickPlateSearch(val) {
+  if (!val.trim()) return;
+  document.getElementById("filterLogPlate").value = val.trim();
+  navigateTo("logs");
+  renderVehicleLogs();
+}
+
+function updateKPIs() {
+  const totalSpots = DB.floors.reduce(
+    (sum, f) => sum + Number(f.totalSpots),
+    0,
+  );
+  const inactive = DB.floors.reduce(
+    (sum, f) => sum + (f.inactiveSlots?.length || 0),
+    0,
+  );
+  const occupied = DB.parkings.filter((p) => p.status === "Active").length;
+  const available = Math.max(0, totalSpots - occupied - inactive);
+
+  document.getElementById("kpiTotalSpots").textContent = totalSpots;
+  document.getElementById("kpiAvailableSpots").textContent = available;
+  document.getElementById("kpiOccupiedSpots").textContent = occupied;
+  document.getElementById("kpiActiveVehicles").textContent = DB.parkings.length;
+}
+
+
