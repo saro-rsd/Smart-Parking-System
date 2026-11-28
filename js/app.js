@@ -560,3 +560,34 @@ function renderOverviewBays() {
       else rowBot.appendChild(bay);
     }
   }
+
+
+  function renderRecentActivity() {
+    const listGroup = document.getElementById('recentActivityListGroup');
+    listGroup.innerHTML = DB.parkings.slice(0, 5).map(rec => {
+      const bld = DB.buildings.find(b => b.buildingId === rec.buildingId);
+      const flr = DB.floors.find(f => f.floorId === rec.floorId);
+      const isIn = rec.status === 'Active';
+      const ts = new Date(isIn ? rec.inTime : (rec.outTime || rec.inTime));
+
+      return `
+        <li class="list-group-item bg-transparent d-flex align-items-center justify-content-between gap-2 py-2 px-3">
+          <div class="d-flex align-items-center gap-2 min-w-0">
+            <span class="badge ${isIn ? 'text-bg-primary' : 'text-bg-warning'} p-2 rounded-3">
+              <i class="bi bi-car-front-fill"></i>
+            </span>
+            <div class="min-w-0">
+              <div class="fw-bold text-white small text-truncate">${rec.vehicleNo}</div>
+              <div class="text-secondary" style="font-size:0.74rem;">
+                ${bld ? bld.buildingName : 'Block A'} &bull; ${flr ? flr.floorName : 'Floor 1'} (Bay ${String(rec.spotNo).padStart(2, '0')})
+              </div>
+            </div>
+          </div>
+          <div class="text-end flex-shrink-0">
+            <span class="badge ${isIn ? 'text-bg-success' : 'text-bg-warning'}">${isIn ? 'Check-In' : 'Check-Out'}</span>
+            <div class="text-secondary mt-1" style="font-size:0.68rem;">${ts.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>
+          </div>
+        </li>
+      `;
+    }).join('');
+  }
