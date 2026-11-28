@@ -238,3 +238,50 @@ const DEFAULT_DATA = {
     renderClientsAndUsers();
     document.getElementById('miniStatusSyncedTime').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   }
+
+
+  /*Overview Dashboard Logic*/
+
+function syncHierarchySelectors() {
+    const siteSel = document.getElementById('navSiteSelect');
+    siteSel.innerHTML = DB.sites.map(s =>
+      `<option value="${s.siteId}" ${s.siteId === State.siteId ? 'selected' : ''}>${s.siteName}</option>`
+    ).join('');
+
+    const site = DB.sites.find(s => s.siteId === State.siteId) || DB.sites[0];
+    State.siteId = site.siteId;
+    const client = DB.clients.find(c => c.clientId === site.clientId);
+
+    const blds = DB.buildings.filter(b => b.siteId === site.siteId);
+    if (!blds.some(b => b.buildingId === State.buildingId)) {
+      State.buildingId = blds[0]?.buildingId || 1;
+    }
+
+    const ovBld = document.getElementById('ovBuildingSelect');
+    ovBld.innerHTML = blds.map(b =>
+      `<option value="${b.buildingId}" ${b.buildingId === State.buildingId ? 'selected' : ''}>${b.buildingName}</option>`
+    ).join('');
+
+    const flrs = DB.floors.filter(f => f.buildingId === State.buildingId);
+    if (!flrs.some(f => f.floorId === State.floorId)) {
+      State.floorId = flrs[0]?.floorId || 1;
+    }
+
+    const ovFlr = document.getElementById('ovFloorSelect');
+    ovFlr.innerHTML = flrs.map(f =>
+      `<option value="${f.floorId}" ${f.floorId === State.floorId ? 'selected' : ''}>${f.floorName}</option>`
+    ).join('');
+
+    const curBld = blds.find(b => b.buildingId === State.buildingId);
+    const curFlr = flrs.find(f => f.floorId === State.floorId);
+
+    document.getElementById('bcClient').textContent = client ? client.clientName : 'Client';
+    document.getElementById('bcSite').textContent = site.siteName;
+    document.getElementById('bcBuilding').textContent = curBld ? curBld.buildingName : 'Block A';
+    document.getElementById('overviewLayoutHeading').textContent =
+      `Parking Layout – ${curBld ? curBld.buildingName : 'Block A'} (${curFlr ? curFlr.floorName : 'Floor 1'})`;
+
+    const chartSiteSel = document.getElementById('chartSiteFilter');
+    chartSiteSel.innerHTML = `<option value="ALL">All Sites</option>` +
+      DB.sites.map(s => `<option value="${s.siteId}">${s.siteName}</option>`).join('');
+  }
