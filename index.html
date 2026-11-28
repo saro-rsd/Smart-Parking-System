@@ -711,6 +711,27 @@
             </div>
           </div>
         </section>
+
+
+        <!--Sites & Buildings-->
+
+        <section id="view-sites" class="app-section d-none">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <div>
+            <h4 class="mb-0 fw-bold">Sites &amp; Buildings Management</h4>
+            <small class="text-secondary"><code>GetAllSites</code>, <code>AddClientSite</code>, <code>UpdateSite</code>, <code>DeleteSite</code> &amp; <code>GetBuildingBySiteId</code></small>
+          </div>
+          <button class="btn btn-primary btn-sm rounded-pill px-3" onclick="openSiteModal()">
+            <i class="bi bi-building-add me-1"></i>Add Site &amp; Building
+          </button>
+        </div>
+
+        <div class="row g-3" id="sitesCardsGrid"></div>
+      </section>
+
+      <!--Floors & Spots-->
+
+      
       </main>
     </div>
 
