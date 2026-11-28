@@ -34,3 +34,13 @@ const DEFAULT_DATA = {
       { parkingId: 506, clientId: 1, siteId: 1, buildingId: 1, floorId: 1, spotNo: 17, vehicleNo: 'WP CAR 4410', vehicleType: 'Van', inTime: '2026-11-28T16:30:00', outTime: null, extraCharge: 0, status: 'Active' }
     ]
   };
+
+  function loadSandboxStore() {
+    const raw = localStorage.getItem('parkflow_bs5_db');
+    if (raw) {
+      try { return JSON.parse(raw); } catch (_) {}
+    }
+    const clone = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    localStorage.setItem('parkflow_bs5_db', JSON.stringify(clone));
+    return clone;
+  }
