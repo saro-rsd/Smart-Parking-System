@@ -738,27 +738,27 @@ function renderLiveParkingView() {
     '<tr><td colspan="6" class="text-center text-secondary py-3">No active parked vehicles.</td></tr>';
 }
 
-
 /*Sites, Floors, Logs, Reports & Clients/Users Views */
 
 function renderSitesGrid() {
-    const container = document.getElementById('sitesCardsGrid');
-    container.innerHTML = DB.sites.map(site => {
-      const client = DB.clients.find(c => c.clientId === site.clientId);
-      const blds = DB.buildings.filter(b => b.siteId === site.siteId);
+  const container = document.getElementById("sitesCardsGrid");
+  container.innerHTML = DB.sites
+    .map((site) => {
+      const client = DB.clients.find((c) => c.clientId === site.clientId);
+      const blds = DB.buildings.filter((b) => b.siteId === site.siteId);
       return `
         <div class="col-12 col-md-6 col-xl-4">
           <div class="card glass-surface rounded-4 shadow-sm h-100">
             <div class="card-body d-flex flex-column justify-content-between">
               <div>
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                  <span class="badge text-bg-primary rounded-pill">${client?.clientName || 'Client'}</span>
+                  <span class="badge text-bg-primary rounded-pill">${client?.clientName || "Client"}</span>
                   <button class="btn btn-outline-danger btn-sm rounded-circle" onclick="deleteSiteAction(${site.siteId})"><i class="bi bi-trash"></i></button>
                 </div>
                 <h5 class="fw-bold text-white mb-1">${site.siteName}</h5>
                 <p class="text-secondary small mb-3"><i class="bi bi-geo-alt me-1"></i>${site.city}</p>
                 <div class="d-flex flex-wrap gap-1">
-                  ${blds.map(b => `<span class="badge bg-primary-subtle text-info border border-primary">${b.buildingName}</span>`).join('')}
+                  ${blds.map((b) => `<span class="badge bg-primary-subtle text-info border border-primary">${b.buildingName}</span>`).join("")}
                 </div>
               </div>
               <div class="mt-3 pt-3 border-top d-flex justify-content-between align-items-center">
@@ -769,21 +769,28 @@ function renderSitesGrid() {
           </div>
         </div>
       `;
-    }).join('');
-  }
+    })
+    .join("");
+}
 
-  function renderFloorsTable() {
-    const tbody = document.getElementById('floorsManagementTbody');
-    tbody.innerHTML = DB.floors.map(f => {
-      const bld = DB.buildings.find(b => b.buildingId === f.buildingId);
-      const site = bld ? DB.sites.find(s => s.siteId === bld.siteId) : null;
-      const occ = DB.parkings.filter(p => p.floorId === f.floorId && p.status === 'Active').length;
-      const avail = Math.max(0, f.totalSpots - occ - (f.inactiveSlots?.length || 0));
+function renderFloorsTable() {
+  const tbody = document.getElementById("floorsManagementTbody");
+  tbody.innerHTML = DB.floors
+    .map((f) => {
+      const bld = DB.buildings.find((b) => b.buildingId === f.buildingId);
+      const site = bld ? DB.sites.find((s) => s.siteId === bld.siteId) : null;
+      const occ = DB.parkings.filter(
+        (p) => p.floorId === f.floorId && p.status === "Active",
+      ).length;
+      const avail = Math.max(
+        0,
+        f.totalSpots - occ - (f.inactiveSlots?.length || 0),
+      );
       return `
         <tr style="cursor:pointer;" onclick="previewFloorSpots(${f.floorId})">
           <td>#${f.floorId}</td>
           <td class="fw-bold text-white">${f.floorName}</td>
-          <td>${bld?.buildingName || ''} <span class="text-secondary small">(${site?.siteName || ''})</span></td>
+          <td>${bld?.buildingName || ""} <span class="text-secondary small">(${site?.siteName || ""})</span></td>
           <td><span class="badge text-bg-primary">${f.totalSpots}</span></td>
           <td><span class="badge text-bg-success">${avail}</span></td>
           <td><span class="badge text-bg-warning">${occ}</span></td>
@@ -794,6 +801,32 @@ function renderSitesGrid() {
           </td>
         </tr>
       `;
-    }).join('');
-    previewFloorSpots(State.previewFloorId);
+    })
+    .join("");
+  previewFloorSpots(State.previewFloorId);
+}
+
+function previewFloorSpots(floorId) {
+  State.previewFloorId = floorId;
+  const floor = DB.floors.find((f) => f.floorId === floorId) || DB.floors[0];
+  if (!floor) return;
+  document.getElementById("floorPreviewTitle").textContent =
+    `Spot Preview — ${floor.floorName} (${floor.totalSpots} Spots)`;
+  const active = new Set(
+    DB.parkings
+      .filter((p) => p.floorId === floor.floorId && p.status === "Active")
+      .map((p) => Number(p.spotNo)),
+  );
+  const inactive = new Set(floor.inactiveSlots || []);
+
+  let html = "";
+  for (let i = 1; i <= floor.totalSpots; i++) {
+    const cls = inactive.has(i)
+      ? "text-bg-secondary"
+      : active.has(i)
+        ? "text-bg-warning"
+        : "text-bg-success";
+    html += `<span class="badge ${cls} p-2" style="min-width:44px;">${String(i).padStart(2, "0")}</span>`;
   }
+  document.getElementById("floorSpotPreviewGrid").innerHTML = html;
+}
