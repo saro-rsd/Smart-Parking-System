@@ -86,5 +86,20 @@ const DEFAULT_DATA = {
       return { result: true, message: 'Operator registered', data: created };
     }
 
+    static async deleteUserById(id) {
+      if (Config.liveMode) return this.request('DELETE', `/SmartParking/deleteUserById?id=${id}`);
+      DB.users = DB.users.filter(u => u.userId !== Number(id));
+      persistDB();
+      return { result: true, message: 'User deleted' };
+    }
+
+    static async addClient(client) {
+      if (Config.liveMode) return this.request('POST', '/SmartParking/AddClient', client);
+      const created = { clientId: Date.now(), ...client };
+      DB.clients.push(created);
+      persistDB();
+      return { result: true, message: 'Client created', data: created };
+    }
+
     
   }
