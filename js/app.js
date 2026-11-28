@@ -25,4 +25,12 @@ const DEFAULT_DATA = {
       { floorId: 3, buildingId: 2, floorName: 'Ground Floor', totalSpots: 40, inactiveSlots: [5, 18] },
       { floorId: 4, buildingId: 3, floorName: 'Basement P1', totalSpots: 40, inactiveSlots: [1, 2] }
     ],
+    parkings: [
+      { parkingId: 501, clientId: 1, siteId: 1, buildingId: 1, floorId: 1, spotNo: 3,  vehicleNo: 'WP CBA 1234', vehicleType: 'Car', inTime: '2026-11-28T18:15:00', outTime: null, extraCharge: 0, status: 'Active' },
+      { parkingId: 502, clientId: 1, siteId: 1, buildingId: 1, floorId: 1, spotNo: 7,  vehicleNo: 'WP AUD 5678', vehicleType: 'Car', inTime: '2026-11-28T16:10:00', outTime: '2026-11-28T18:32:00', extraCharge: 350, status: 'Completed' },
+      { parkingId: 503, clientId: 1, siteId: 1, buildingId: 1, floorId: 2, spotNo: 4,  vehicleNo: 'WP KAV 9012', vehicleType: 'EV',  inTime: '2026-11-28T17:40:00', outTime: null, extraCharge: 0, status: 'Active' },
+      { parkingId: 504, clientId: 1, siteId: 1, buildingId: 1, floorId: 1, spotNo: 12, vehicleNo: 'WP BKK 3456', vehicleType: 'Car', inTime: '2026-11-28T15:05:00', outTime: '2026-11-28T17:58:00', extraCharge: 250, status: 'Completed' },
+      { parkingId: 505, clientId: 1, siteId: 1, buildingId: 1, floorId: 2, spotNo: 9,  vehicleNo: 'WP JAY 7890', vehicleType: 'Car', inTime: '2026-11-28T17:50:00', outTime: null, extraCharge: 0, status: 'Active' },
+      { parkingId: 506, clientId: 1, siteId: 1, buildingId: 1, floorId: 1, spotNo: 17, vehicleNo: 'WP CAR 4410', vehicleType: 'Van', inTime: '2026-11-28T16:30:00', outTime: null, extraCharge: 0, status: 'Active' }
+    ]
   };
