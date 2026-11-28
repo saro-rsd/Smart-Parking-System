@@ -47,3 +47,8 @@ const DEFAULT_DATA = {
 
   let DB = loadSandboxStore();
   const persistDB = () => localStorage.setItem('parkflow_bs5_db', JSON.stringify(DB));
+
+  const Config = {
+    liveMode: localStorage.getItem('parkflow_bs5_live') === 'true',
+    apiBase: localStorage.getItem('parkflow_bs5_base') || 'https://your-api-domain.com/api'
+  };
