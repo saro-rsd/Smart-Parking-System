@@ -801,195 +801,273 @@
           </div>
         </section>
 
-        
         <!--Vehicle Logs-->
 
         <section id="view-logs" class="app-section d-none">
-            <div class="card glass-surface rounded-4 shadow-sm mb-4">
-                <div class="card-header bg-transparent border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2 py-3">
-            <div>
-              <h4 class="mb-0 fw-bold">Vehicle Entry &amp; Exit Logs</h4>
-              <small class="text-secondary"><code>GetAdminAllParkings</code>, <code>AddParking</code>, <code>MarExit</code> &amp; <code>DeleteParking</code></small>
+          <div class="card glass-surface rounded-4 shadow-sm mb-4">
+            <div
+              class="card-header bg-transparent border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2 py-3"
+            >
+              <div>
+                <h4 class="mb-0 fw-bold">Vehicle Entry &amp; Exit Logs</h4>
+                <small class="text-secondary"
+                  ><code>GetAdminAllParkings</code>, <code>AddParking</code>,
+                  <code>MarExit</code> &amp; <code>DeleteParking</code></small
+                >
+              </div>
+              <button
+                class="btn btn-primary btn-sm rounded-pill px-3"
+                onclick="openCheckInModal()"
+              >
+                <i class="bi bi-car-front-fill me-1"></i>New Check-In
+              </button>
             </div>
-            <button class="btn btn-primary btn-sm rounded-pill px-3" onclick="openCheckInModal()">
-              <i class="bi bi-car-front-fill me-1"></i>New Check-In
-            </button>
-          </div>
-          <div class="card-body">
-            <div class="row g-2">
+            <div class="card-body">
+              <div class="row g-2">
                 <div class="col-12 col-md-3">
-                <input type="text" class="form-control form-control-sm" id="filterLogPlate" placeholder="Vehicle Number (e.g. WP CBA 1234)" oninput="renderVehicleLogs()" />
-              </div>
-              <div class="col-6 col-md-2">
-                <select class="form-select form-select-sm" id="filterLogStatus" onchange="renderVehicleLogs()">
-                  <option value="ALL">All Statuses</option>
-                  <option value="Active">Active (In)</option>
-                  <option value="Completed">Completed (Out)</option>
-                </select>
-              </div>
-              <div class="col-6 col-md-2">
-                <input type="date" class="form-control form-control-sm" id="filterLogFrom" onchange="renderVehicleLogs()" />
-              </div>
-              <div class="col-6 col-md-2">
-                <input type="date" class="form-control form-control-sm" id="filterLogTo" onchange="renderVehicleLogs()" />
-              </div>
-              <div class="col-6 col-md-3 d-flex gap-2">
-                <button class="btn btn-primary btn-sm flex-grow-1" onclick="searchAdminParkings()">Search</button>
-                <button class="btn btn-outline-secondary btn-sm" onclick="clearLogFilters()">Reset</button>
-              </div>
-            </div>
-          </div>
-            </div>
-
-            <div class="card glass-surface rounded-4 shadow-sm">
-          <div class="card-body p-0">
-            <div class="table-responsive">
-              <table class="table table-dark table-hover align-middle mb-0">
-                <thead>
-                  <tr>
-                    <th>Vehicle No</th>
-                    <th>Site / Building / Floor</th>
-                    <th>Spot</th>
-                    <th>Check-In</th>
-                    <th>Check-Out</th>
-                    <th>Extra Charge</th>
-                    <th>Status</th>
-                    <th class="text-end">Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="vehicleLogsTbody"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-        </section>
-
-
-        <!--Reports-->
-        <section id="view-reports" class="app-section d-none">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-          <div>
-            <h4 class="mb-0 fw-bold">Parking Occupancy &amp; Extra Charge Analytics</h4>
-            <small class="text-secondary">Site utilization breakdown, peak hours &amp; downloadable CSV audit log</small>
-          </div>
-          <button class="btn btn-outline-info btn-sm rounded-pill px-3" onclick="downloadReportCSV()">
-            <i class="bi bi-download me-1"></i>Export CSV Report
-          </button>
-        </div>
-
-        <div class="row g-3 mb-4">
-            <div class="col-12 col-lg-7">
-            <div class="card glass-surface rounded-4 shadow-sm h-100">
-              <div class="card-header bg-transparent border-bottom py-3">
-                <h6 class="mb-0 fw-bold">Occupancy by Site &amp; Building</h6>
-              </div>
-              <div class="card-body">
-                <div style="height: 250px;"><canvas id="reportSiteChart"></canvas></div>
-              </div>
-            </div>
-          </div>
-          <div class="col-12 col-lg-5">
-            <div class="card glass-surface rounded-4 shadow-sm h-100">
-              <div class="card-header bg-transparent border-bottom py-3">
-                <h6 class="mb-0 fw-bold">Real-Time Bay Allocation</h6>
-              </div>
-              <div class="card-body">
-                <div style="height: 250px;"><canvas id="reportDonutChart"></canvas></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="card glass-surface rounded-4 shadow-sm">
-          <div class="card-header bg-transparent border-bottom py-3">
-            <h6 class="mb-0 fw-bold">Site Performance Summary</h6>
-          </div>
-          <div class="card-body p-0">
-            <div class="table-responsive">
-              <table class="table table-dark table-hover align-middle mb-0">
-                <thead>
-                  <tr>
-                    <th>Site Name</th>
-                    <th>Total Capacity</th>
-                    <th>Active Occupied</th>
-                    <th>Occupancy %</th>
-                    <th>Extra Charges Collected</th>
-                  </tr>
-                </thead>
-                <tbody id="reportSummaryTbody"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-        </section>
-
-
-        <!--Clients & Users-->
-
-        <section id="view-clients" class="app-section d-none">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-          <div>
-            <h4 class="mb-0 fw-bold">Multi-Client &amp; Operator Management</h4>
-            <small class="text-secondary"><code>GetAllClients</code>, <code>AddClient</code>, <code>UpdateClient</code>, <code>getAllUsersByClientId</code> &amp; <code>register</code></small>
-          </div>
-          <div class="d-flex gap-2">
-            <button class="btn btn-outline-primary btn-sm rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#addClientModal">
-              <i class="bi bi-briefcase-fill me-1"></i>Add Client
-            </button>
-            <button class="btn btn-primary btn-sm rounded-pill px-3" onclick="openRegisterUserModal()">
-              <i class="bi bi-person-plus-fill me-1"></i>Register User
-            </button>
-          </div>
-        </div>
-
-        <ul class="nav nav-tabs mb-3" role="tablist">
-          <li class="nav-item" role="presentation">
-            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabClientsPane" type="button">Clients / Operators</button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabUsersPane" type="button">Registered Users</button>
-          </li>
-        </ul>
-
-
-        <div class="tab-content">
-          <div class="tab-pane fade show active" id="tabClientsPane">
-            <div class="row g-3" id="clientsCardsRow"></div>
-          </div>
-          <div class="tab-pane fade" id="tabUsersPane">
-            <div class="card glass-surface rounded-4 shadow-sm">
-              <div class="card-header bg-transparent border-bottom d-flex align-items-center justify-content-between py-2">
-                <span class="fw-semibold small">Filter by Client</span>
-                <select class="form-select form-select-sm w-auto" id="usersClientFilter" onchange="renderUsersTable()"></select>
-              </div>
-              <div class="card-body p-0">
-                <div class="table-responsive">
-                  <table class="table table-dark table-hover align-middle mb-0">
-                    <thead>
-                      <tr>
-                        <th>User ID</th>
-                        <th>Full Name</th>
-                        <th>Email</th>
-                        <th>Client</th>
-                        <th>Role</th>
-                        <th class="text-end">Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody id="usersListTbody"></tbody>
-                  </table>
+                  <input
+                    type="text"
+                    class="form-control form-control-sm"
+                    id="filterLogPlate"
+                    placeholder="Vehicle Number (e.g. WP CBA 1234)"
+                    oninput="renderVehicleLogs()"
+                  />
+                </div>
+                <div class="col-6 col-md-2">
+                  <select
+                    class="form-select form-select-sm"
+                    id="filterLogStatus"
+                    onchange="renderVehicleLogs()"
+                  >
+                    <option value="ALL">All Statuses</option>
+                    <option value="Active">Active (In)</option>
+                    <option value="Completed">Completed (Out)</option>
+                  </select>
+                </div>
+                <div class="col-6 col-md-2">
+                  <input
+                    type="date"
+                    class="form-control form-control-sm"
+                    id="filterLogFrom"
+                    onchange="renderVehicleLogs()"
+                  />
+                </div>
+                <div class="col-6 col-md-2">
+                  <input
+                    type="date"
+                    class="form-control form-control-sm"
+                    id="filterLogTo"
+                    onchange="renderVehicleLogs()"
+                  />
+                </div>
+                <div class="col-6 col-md-3 d-flex gap-2">
+                  <button
+                    class="btn btn-primary btn-sm flex-grow-1"
+                    onclick="searchAdminParkings()"
+                  >
+                    Search
+                  </button>
+                  <button
+                    class="btn btn-outline-secondary btn-sm"
+                    onclick="clearLogFilters()"
+                  >
+                    Reset
+                  </button>
                 </div>
               </div>
             </div>
           </div>
-        </div>
+
+          <div class="card glass-surface rounded-4 shadow-sm">
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>Vehicle No</th>
+                      <th>Site / Building / Floor</th>
+                      <th>Spot</th>
+                      <th>Check-In</th>
+                      <th>Check-Out</th>
+                      <th>Extra Charge</th>
+                      <th>Status</th>
+                      <th class="text-end">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="vehicleLogsTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
         </section>
 
+        <!--Reports-->
+        <section id="view-reports" class="app-section d-none">
+          <div
+            class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3"
+          >
+            <div>
+              <h4 class="mb-0 fw-bold">
+                Parking Occupancy &amp; Extra Charge Analytics
+              </h4>
+              <small class="text-secondary"
+                >Site utilization breakdown, peak hours &amp; downloadable CSV
+                audit log</small
+              >
+            </div>
+            <button
+              class="btn btn-outline-info btn-sm rounded-pill px-3"
+              onclick="downloadReportCSV()"
+            >
+              <i class="bi bi-download me-1"></i>Export CSV Report
+            </button>
+          </div>
 
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-lg-7">
+              <div class="card glass-surface rounded-4 shadow-sm h-100">
+                <div class="card-header bg-transparent border-bottom py-3">
+                  <h6 class="mb-0 fw-bold">Occupancy by Site &amp; Building</h6>
+                </div>
+                <div class="card-body">
+                  <div style="height: 250px">
+                    <canvas id="reportSiteChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-lg-5">
+              <div class="card glass-surface rounded-4 shadow-sm h-100">
+                <div class="card-header bg-transparent border-bottom py-3">
+                  <h6 class="mb-0 fw-bold">Real-Time Bay Allocation</h6>
+                </div>
+                <div class="card-body">
+                  <div style="height: 250px">
+                    <canvas id="reportDonutChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card glass-surface rounded-4 shadow-sm">
+            <div class="card-header bg-transparent border-bottom py-3">
+              <h6 class="mb-0 fw-bold">Site Performance Summary</h6>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>Site Name</th>
+                      <th>Total Capacity</th>
+                      <th>Active Occupied</th>
+                      <th>Occupancy %</th>
+                      <th>Extra Charges Collected</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reportSummaryTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
 
+        <!--Clients & Users-->
 
+        <section id="view-clients" class="app-section d-none">
+          <div
+            class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3"
+          >
+            <div>
+              <h4 class="mb-0 fw-bold">
+                Multi-Client &amp; Operator Management
+              </h4>
+              <small class="text-secondary"
+                ><code>GetAllClients</code>, <code>AddClient</code>,
+                <code>UpdateClient</code>,
+                <code>getAllUsersByClientId</code> &amp;
+                <code>register</code></small
+              >
+            </div>
+            <div class="d-flex gap-2">
+              <button
+                class="btn btn-outline-primary btn-sm rounded-pill px-3"
+                data-bs-toggle="modal"
+                data-bs-target="#addClientModal"
+              >
+                <i class="bi bi-briefcase-fill me-1"></i>Add Client
+              </button>
+              <button
+                class="btn btn-primary btn-sm rounded-pill px-3"
+                onclick="openRegisterUserModal()"
+              >
+                <i class="bi bi-person-plus-fill me-1"></i>Register User
+              </button>
+            </div>
+          </div>
 
+          <ul class="nav nav-tabs mb-3" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link active"
+                data-bs-toggle="tab"
+                data-bs-target="#tabClientsPane"
+                type="button"
+              >
+                Clients / Operators
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                data-bs-toggle="tab"
+                data-bs-target="#tabUsersPane"
+                type="button"
+              >
+                Registered Users
+              </button>
+            </li>
+          </ul>
 
-
-
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="tabClientsPane">
+              <div class="row g-3" id="clientsCardsRow"></div>
+            </div>
+            <div class="tab-pane fade" id="tabUsersPane">
+              <div class="card glass-surface rounded-4 shadow-sm">
+                <div
+                  class="card-header bg-transparent border-bottom d-flex align-items-center justify-content-between py-2"
+                >
+                  <span class="fw-semibold small">Filter by Client</span>
+                  <select
+                    class="form-select form-select-sm w-auto"
+                    id="usersClientFilter"
+                    onchange="renderUsersTable()"
+                  ></select>
+                </div>
+                <div class="card-body p-0">
+                  <div class="table-responsive">
+                    <table
+                      class="table table-dark table-hover align-middle mb-0"
+                    >
+                      <thead>
+                        <tr>
+                          <th>User ID</th>
+                          <th>Full Name</th>
+                          <th>Email</th>
+                          <th>Client</th>
+                          <th>Role</th>
+                          <th class="text-end">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="usersListTbody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
 
