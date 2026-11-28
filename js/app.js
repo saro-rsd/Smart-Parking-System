@@ -44,3 +44,6 @@ const DEFAULT_DATA = {
     localStorage.setItem('parkflow_bs5_db', JSON.stringify(clone));
     return clone;
   }
+
+  let DB = loadSandboxStore();
+  const persistDB = () => localStorage.setItem('parkflow_bs5_db', JSON.stringify(DB));
