@@ -197,4 +197,18 @@ const DEFAULT_DATA = {
     charts: {}
   };
 
-  
+  document.addEventListener('DOMContentLoaded', () => {
+    bindNavigationPills();
+    syncSettingsUI();
+    initCharts();
+    refreshUI();
+  });
+
+  function bindNavigationPills() {
+    document.querySelectorAll('[data-view]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigateTo(link.dataset.view);
+      });
+    });
+  }
