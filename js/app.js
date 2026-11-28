@@ -72,4 +72,19 @@ const DEFAULT_DATA = {
       }
       return { result: true, message: 'OK', data: payload };
     }
+
+    static async login(creds) {
+      if (Config.liveMode) return this.request('POST', '/SmartParking/login', creds);
+      return { result: true, message: 'Authenticated', data: { fullName: 'Sarosha Rashmika', emailId: creds.emailId, role: 'Admin' } };
+    }
+
+    static async register(user) {
+      if (Config.liveMode) return this.request('POST', '/SmartParking/register', user);
+      const created = { userId: Date.now(), role: 'Operator', ...user };
+      DB.users.push(created);
+      persistDB();
+      return { result: true, message: 'Operator registered', data: created };
+    }
+
+    
   }
