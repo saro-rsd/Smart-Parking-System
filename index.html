@@ -830,6 +830,13 @@
               <div class="col-6 col-md-2">
                 <input type="date" class="form-control form-control-sm" id="filterLogFrom" onchange="renderVehicleLogs()" />
               </div>
+              <div class="col-6 col-md-2">
+                <input type="date" class="form-control form-control-sm" id="filterLogTo" onchange="renderVehicleLogs()" />
+              </div>
+              <div class="col-6 col-md-3 d-flex gap-2">
+                <button class="btn btn-primary btn-sm flex-grow-1" onclick="searchAdminParkings()">Search</button>
+                <button class="btn btn-outline-secondary btn-sm" onclick="clearLogFilters()">Reset</button>
+              </div>
 
 
             </div>
