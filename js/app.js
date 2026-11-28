@@ -645,51 +645,95 @@ function setLiveBayFilter(status, btn) {
   renderLiveParkingView();
 }
 
-
 function renderLiveParkingView() {
-    const fId = Number(document.getElementById('liveFloorFilter').value);
-    const floor = DB.floors.find(f => f.floorId === fId);
-    const grid = document.getElementById('liveFloorBayCards');
-    if (!floor) {
-      grid.innerHTML = '<div class="col-12 text-secondary">No floor available.</div>';
-      return;
-    }
+  const fId = Number(document.getElementById("liveFloorFilter").value);
+  const floor = DB.floors.find((f) => f.floorId === fId);
+  const grid = document.getElementById("liveFloorBayCards");
+  if (!floor) {
+    grid.innerHTML =
+      '<div class="col-12 text-secondary">No floor available.</div>';
+    return;
+  }
 
-    const active = DB.parkings.filter(p => p.floorId === fId && p.status === 'Active');
-    const inactiveSet = new Set(floor.inactiveSlots || []);
-    let cardsHtml = '';
-    let shown = 0;
+  const active = DB.parkings.filter(
+    (p) => p.floorId === fId && p.status === "Active",
+  );
+  const inactiveSet = new Set(floor.inactiveSlots || []);
+  let cardsHtml = "";
+  let shown = 0;
 
-    for (let i = 1; i <= floor.totalSpots; i++) {
-      const rec = active.find(p => Number(p.spotNo) === i);
-      const isInact = inactiveSet.has(i);
-      const status = isInact ? 'INACTIVE' : rec ? 'OCCUPIED' : 'AVAILABLE';
-      if (State.liveBayFilter !== 'ALL' && State.liveBayFilter !== status) continue;
-      shown++;
-      const num = String(i).padStart(2, '0');
+  for (let i = 1; i <= floor.totalSpots; i++) {
+    const rec = active.find((p) => Number(p.spotNo) === i);
+    const isInact = inactiveSet.has(i);
+    const status = isInact ? "INACTIVE" : rec ? "OCCUPIED" : "AVAILABLE";
+    if (State.liveBayFilter !== "ALL" && State.liveBayFilter !== status)
+      continue;
+    shown++;
+    const num = String(i).padStart(2, "0");
 
-      cardsHtml += `
+    cardsHtml += `
         <div class="col-6 col-sm-4 col-md-3 col-xl-2">
           <div class="card h-100 rounded-3 border ${
-            status === 'AVAILABLE' ? 'border-success bg-success bg-opacity-10' :
-            status === 'OCCUPIED' ? 'border-warning bg-warning bg-opacity-10' : 'border-secondary bg-secondary bg-opacity-10'
+            status === "AVAILABLE"
+              ? "border-success bg-success bg-opacity-10"
+              : status === "OCCUPIED"
+                ? "border-warning bg-warning bg-opacity-10"
+                : "border-secondary bg-secondary bg-opacity-10"
           }">
             <div class="card-body p-2 text-center d-flex flex-column justify-content-between">
               <div>
                 <div class="fw-bold">Bay ${num}</div>
-                <span class="badge ${status === 'AVAILABLE' ? 'text-bg-success' : status === 'OCCUPIED' ? 'text-bg-warning' : 'text-bg-secondary'} my-1">
+                <span class="badge ${status === "AVAILABLE" ? "text-bg-success" : status === "OCCUPIED" ? "text-bg-warning" : "text-bg-secondary"} my-1">
                   ${status}
                 </span>
-                <div class="small fw-semibold text-truncate">${rec ? rec.vehicleNo : isInact ? 'Maintenance' : 'Open'}</div>
+                <div class="small fw-semibold text-truncate">${rec ? rec.vehicleNo : isInact ? "Maintenance" : "Open"}</div>
               </div>
-              ${status === 'AVAILABLE'
-                ? `<button class="btn btn-success btn-sm rounded-pill mt-2" onclick="openCheckInModal(${floor.floorId}, ${i})">Park</button>`
-                : status === 'OCCUPIED'
-                ? `<button class="btn btn-warning btn-sm rounded-pill mt-2 fw-semibold" onclick="openCheckOutModal(${rec.parkingId})">Exit</button>`
-                : ''}
+              ${
+                status === "AVAILABLE"
+                  ? `<button class="btn btn-success btn-sm rounded-pill mt-2" onclick="openCheckInModal(${floor.floorId}, ${i})">Park</button>`
+                  : status === "OCCUPIED"
+                    ? `<button class="btn btn-warning btn-sm rounded-pill mt-2 fw-semibold" onclick="openCheckOutModal(${rec.parkingId})">Exit</button>`
+                    : ""
+              }
             </div>
           </div>
         </div>
       `;
-    }
-    
+  }
+
+  document.getElementById("liveFloorSummaryText").textContent =
+    `Showing ${shown} of ${floor.totalSpots} bays`;
+  grid.innerHTML = cardsHtml;
+
+  //Active Vehicle Table
+
+  const tbody = document.getElementById("liveActiveVehiclesTbody");
+  const allActive = DB.parkings.filter((p) => p.status === "Active");
+  tbody.innerHTML =
+    allActive
+      .map((p) => {
+        const site = DB.sites.find((s) => s.siteId === p.siteId);
+        const bld = DB.buildings.find((b) => b.buildingId === p.buildingId);
+        const flr = DB.floors.find((f) => f.floorId === p.floorId);
+        const mins = Math.max(
+          1,
+          Math.round((Date.now() - new Date(p.inTime).getTime()) / 60000),
+        );
+        return `
+        <tr>
+          <td class="fw-bold text-info">${p.vehicleNo}</td>
+          <td>${site?.siteName || ""} / ${bld?.buildingName || ""} / ${flr?.floorName || ""}</td>
+          <td><span class="badge text-bg-warning">Bay ${String(p.spotNo).padStart(2, "0")}</span></td>
+          <td class="small">${new Date(p.inTime).toLocaleString()}</td>
+          <td class="small">${mins} mins</td>
+          <td class="text-end">
+            <button class="btn btn-warning btn-sm rounded-pill fw-semibold" onclick="openCheckOutModal(${p.parkingId})">
+              Check-Out (MarExit)
+            </button>
+          </td>
+        </tr>
+      `;
+      })
+      .join("") ||
+    '<tr><td colspan="6" class="text-center text-secondary py-3">No active parked vehicles.</td></tr>';
+}
