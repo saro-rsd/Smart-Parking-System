@@ -13,4 +13,10 @@ const DEFAULT_DATA = {
       { siteId: 2, clientId: 1, siteName: 'City Tower Annex', city: 'Colombo 02' },
       { siteId: 3, clientId: 2, siteName: 'Orion Innovation Hub', city: 'Colombo 09' }
     ],
+    buildings: [
+      { buildingId: 1, siteId: 1, buildingName: 'Block A' },
+      { buildingId: 2, siteId: 1, buildingName: 'Block B' },
+      { buildingId: 3, siteId: 2, buildingName: 'North Wing' },
+      { buildingId: 4, siteId: 3, buildingName: 'Tower 01' }
+    ],
   };
