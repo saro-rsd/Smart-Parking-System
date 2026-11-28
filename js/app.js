@@ -101,5 +101,21 @@ const DEFAULT_DATA = {
       return { result: true, message: 'Client created', data: created };
     }
 
-    
+    static async deleteClient(id) {
+      if (Config.liveMode) return this.request('POST', `/SmartParking/DeleteClient?id=${id}`);
+      DB.clients = DB.clients.filter(c => c.clientId !== Number(id));
+      persistDB();
+      return { result: true, message: 'Client removed' };
+    }
+
+    static async addClientSite(siteData) {
+      if (Config.liveMode) return this.request('POST', '/SmartParking/AddClientSite', siteData);
+      const siteId = Date.now();
+      DB.sites.push({ siteId, clientId: Number(siteData.clientId), siteName: siteData.siteName, city: siteData.city });
+      const bId = siteId + 1;
+      DB.buildings.push({ buildingId: bId, siteId, buildingName: siteData.buildingName });
+      DB.floors.push({ floorId: siteId + 2, buildingId: bId, floorName: 'Floor 1', totalSpots: 20, inactiveSlots: [] });
+      persistDB();
+      return { result: true, message: 'Site & building created' };
+    }
   }
