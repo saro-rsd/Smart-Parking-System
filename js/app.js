@@ -942,3 +942,173 @@ function renderUsersTable() {
     })
     .join("");
 }
+
+/*Model Form Handlers*/
+
+function openCheckInModal(floorId = null, spotNo = null) {
+  const fSel = document.getElementById("ciFloorSelect");
+  fSel.innerHTML = DB.floors
+    .map((f) => {
+      const b = DB.buildings.find((x) => x.buildingId === f.buildingId);
+      return `<option value="${f.floorId}">${b ? b.buildingName + " - " : ""}${f.floorName}</option>`;
+    })
+    .join("");
+  if (floorId) fSel.value = floorId;
+  populateCheckInSpots(spotNo);
+  document.getElementById("ciPlateInput").value = "";
+  new bootstrap.Modal(document.getElementById("checkInModal")).show();
+}
+
+function populateCheckInSpots(preSpot = null) {
+  const fId = Number(document.getElementById("ciFloorSelect").value);
+  const floor = DB.floors.find((f) => f.floorId === fId) || DB.floors[0];
+  const occupied = new Set(
+    DB.parkings
+      .filter((p) => p.floorId === fId && p.status === "Active")
+      .map((p) => Number(p.spotNo)),
+  );
+  const inactive = new Set(floor.inactiveSlots || []);
+  let opts = "";
+  for (let i = 1; i <= floor.totalSpots; i++) {
+    if (!occupied.has(i) && !inactive.has(i)) {
+      opts += `<option value="${i}" ${Number(preSpot) === i ? "selected" : ""}>Bay ${String(i).padStart(2, "0")}</option>`;
+    }
+  }
+  document.getElementById("ciSpotSelect").innerHTML =
+    opts || '<option value="">Full</option>';
+}
+
+async function handleCheckInSubmit(e) {
+  e.preventDefault();
+  const fId = Number(document.getElementById("ciFloorSelect").value);
+  const floor = DB.floors.find((f) => f.floorId === fId);
+  const bld = DB.buildings.find((b) => b.buildingId === floor.buildingId);
+  const site = DB.sites.find((s) => s.siteId === bld.siteId);
+
+  const res = await SmartParkingAPI.addParking({
+    clientId: site.clientId,
+    siteId: site.siteId,
+    buildingId: bld.buildingId,
+    floorId: fId,
+    spotNo: Number(document.getElementById("ciSpotSelect").value),
+    vehicleNo: document
+      .getElementById("ciPlateInput")
+      .value.trim()
+      .toUpperCase(),
+    vehicleType: document.getElementById("ciTypeSelect").value,
+  });
+
+  bootstrap.Modal.getInstance(document.getElementById("checkInModal")).hide();
+  showToast(res.message, "success");
+  refreshUI();
+}
+
+function openCheckOutModal(parkingId) {
+  const rec = DB.parkings.find((p) => p.parkingId === Number(parkingId));
+  if (!rec) return;
+  const hours = Math.max(
+    1,
+    Math.ceil((Date.now() - new Date(rec.inTime).getTime()) / 3600000),
+  );
+  document.getElementById("coParkingId").value = rec.parkingId;
+  document.getElementById("coPlateLabel").textContent = rec.vehicleNo;
+  document.getElementById("coBayLabel").textContent =
+    `Bay ${String(rec.spotNo).padStart(2, "0")}`;
+  document.getElementById("coDurationLabel").textContent = `${hours} hr(s)`;
+  document.getElementById("coExtraChargeInput").value = (hours * 150).toFixed(
+    2,
+  );
+  new bootstrap.Modal(document.getElementById("checkOutModal")).show();
+}
+
+async function handleCheckOutSubmit(e) {
+  e.preventDefault();
+  const res = await SmartParkingAPI.marExit({
+    parkingId: Number(document.getElementById("coParkingId").value),
+    extraCharge: Number(document.getElementById("coExtraChargeInput").value),
+  });
+  bootstrap.Modal.getInstance(document.getElementById("checkOutModal")).hide();
+  showToast(res.message, "warning");
+  refreshUI();
+}
+
+function openSiteModal() {
+  document.getElementById("siteClientSelect").innerHTML = DB.clients
+    .map((c) => `<option value="${c.clientId}">${c.clientName}</option>`)
+    .join("");
+  new bootstrap.Modal(document.getElementById("siteModal")).show();
+}
+
+async function handleAddSiteSubmit(e) {
+  e.preventDefault();
+  await SmartParkingAPI.addClientSite({
+    clientId: Number(document.getElementById("siteClientSelect").value),
+    siteName: document.getElementById("siteNameInput").value.trim(),
+    city: document.getElementById("siteCityInput").value.trim(),
+    buildingName: document.getElementById("siteBuildingInput").value.trim(),
+  });
+  bootstrap.Modal.getInstance(document.getElementById("siteModal")).hide();
+  showToast("New site & building created.", "success");
+  refreshUI();
+}
+
+async function deleteSiteAction(id) {
+  await SmartParkingAPI.deleteSite(id);
+  showToast("Site deleted.", "info");
+  refreshUI();
+}
+
+function openFloorModal() {
+  document.getElementById("floorBuildingSelect").innerHTML = DB.buildings
+    .map((b) => `<option value="${b.buildingId}">${b.buildingName}</option>`)
+    .join("");
+  new bootstrap.Modal(document.getElementById("floorModal")).show();
+}
+
+async function handleAddFloorSubmit(e) {
+  e.preventDefault();
+  await SmartParkingAPI.addFloor({
+    buildingId: Number(document.getElementById("floorBuildingSelect").value),
+    floorName: document.getElementById("floorNameInput").value.trim(),
+    totalSpots: Number(document.getElementById("floorSpotsInput").value),
+  });
+  bootstrap.Modal.getInstance(document.getElementById("floorModal")).hide();
+  showToast("Floor added.", "success");
+  refreshUI();
+}
+
+async function deleteFloorAction(id) {
+  await SmartParkingAPI.deleteFloor(id);
+  showToast("Floor removed.", "info");
+  refreshUI();
+}
+
+async function deleteParkingAction(id) {
+  await SmartParkingAPI.deleteParking(id);
+  showToast("Parking log removed.", "info");
+  refreshUI();
+}
+
+async function handleAddClientSubmit(e) {
+  e.preventDefault();
+  await SmartParkingAPI.addClient({
+    clientName: document.getElementById("newClientName").value.trim(),
+    email: document.getElementById("newClientEmail").value.trim(),
+  });
+  bootstrap.Modal.getInstance(document.getElementById("addClientModal")).hide();
+  showToast("Client added.", "success");
+  refreshUI();
+}
+
+async function deleteClientAction(id) {
+  await SmartParkingAPI.deleteClient(id);
+  showToast("Client removed.", "info");
+  refreshUI();
+}
+
+function openRegisterUserModal() {
+  document.getElementById("regUserClientSelect").innerHTML = DB.clients
+    .map((c) => `<option value="${c.clientId}">${c.clientName}</option>`)
+    .join("");
+  new bootstrap.Modal(document.getElementById("registerUserModal")).show();
+}
