@@ -224,3 +224,17 @@ const DEFAULT_DATA = {
 
     if (viewName === 'reports') updateReportsView();
   }
+
+  function refreshUI() {
+    syncHierarchySelectors();
+    updateKPIs();
+    renderOverviewBays();
+    renderRecentActivity();
+    initLiveFilters();
+    renderSitesGrid();
+    renderFloorsTable();
+    renderVehicleLogs();
+    updateReportsView();
+    renderClientsAndUsers();
+    document.getElementById('miniStatusSyncedTime').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
