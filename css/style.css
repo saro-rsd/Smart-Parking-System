@@ -1,8 +1,7 @@
 body {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+      background: radial-gradient(circle at top right, #0e2249 0%, #070f1f 55%, #050b17 100%);
+      min-height: 100vh;
+    }
 
 #logo-img {
     width: 55px;
