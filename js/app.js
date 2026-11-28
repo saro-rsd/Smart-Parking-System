@@ -212,3 +212,15 @@ const DEFAULT_DATA = {
       });
     });
   }
+
+  function navigateTo(viewName) {
+    document.querySelectorAll('.app-section').forEach(sec => sec.classList.add('d-none'));
+    const activeSec = document.getElementById(`view-${viewName}`);
+    if (activeSec) activeSec.classList.remove('d-none');
+
+    document.querySelectorAll('[data-view]').forEach(link => {
+      link.classList.toggle('active', link.dataset.view === viewName);
+    });
+
+    if (viewName === 'reports') updateReportsView();
+  }
