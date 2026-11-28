@@ -771,3 +771,29 @@ function renderSitesGrid() {
       `;
     }).join('');
   }
+
+  function renderFloorsTable() {
+    const tbody = document.getElementById('floorsManagementTbody');
+    tbody.innerHTML = DB.floors.map(f => {
+      const bld = DB.buildings.find(b => b.buildingId === f.buildingId);
+      const site = bld ? DB.sites.find(s => s.siteId === bld.siteId) : null;
+      const occ = DB.parkings.filter(p => p.floorId === f.floorId && p.status === 'Active').length;
+      const avail = Math.max(0, f.totalSpots - occ - (f.inactiveSlots?.length || 0));
+      return `
+        <tr style="cursor:pointer;" onclick="previewFloorSpots(${f.floorId})">
+          <td>#${f.floorId}</td>
+          <td class="fw-bold text-white">${f.floorName}</td>
+          <td>${bld?.buildingName || ''} <span class="text-secondary small">(${site?.siteName || ''})</span></td>
+          <td><span class="badge text-bg-primary">${f.totalSpots}</span></td>
+          <td><span class="badge text-bg-success">${avail}</span></td>
+          <td><span class="badge text-bg-warning">${occ}</span></td>
+          <td class="text-end">
+            <button class="btn btn-outline-danger btn-sm rounded-pill" onclick="event.stopPropagation(); deleteFloorAction(${f.floorId})">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+    previewFloorSpots(State.previewFloorId);
+  }
