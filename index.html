@@ -712,39 +712,97 @@
           </div>
         </section>
 
-
         <!--Sites & Buildings-->
 
         <section id="view-sites" class="app-section d-none">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-          <div>
-            <h4 class="mb-0 fw-bold">Sites &amp; Buildings Management</h4>
-            <small class="text-secondary"><code>GetAllSites</code>, <code>AddClientSite</code>, <code>UpdateSite</code>, <code>DeleteSite</code> &amp; <code>GetBuildingBySiteId</code></small>
+          <div
+            class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3"
+          >
+            <div>
+              <h4 class="mb-0 fw-bold">Sites &amp; Buildings Management</h4>
+              <small class="text-secondary"
+                ><code>GetAllSites</code>, <code>AddClientSite</code>,
+                <code>UpdateSite</code>, <code>DeleteSite</code> &amp;
+                <code>GetBuildingBySiteId</code></small
+              >
+            </div>
+            <button
+              class="btn btn-primary btn-sm rounded-pill px-3"
+              onclick="openSiteModal()"
+            >
+              <i class="bi bi-building-add me-1"></i>Add Site &amp; Building
+            </button>
           </div>
-          <button class="btn btn-primary btn-sm rounded-pill px-3" onclick="openSiteModal()">
-            <i class="bi bi-building-add me-1"></i>Add Site &amp; Building
-          </button>
-        </div>
 
-        <div class="row g-3" id="sitesCardsGrid"></div>
-      </section>
+          <div class="row g-3" id="sitesCardsGrid"></div>
+        </section>
 
-      <!--Floors & Spots-->
+        <!--Floors & Spots-->
 
-      <section id="view-floors" class="app-section d-none">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-          <div>
-            <h4 class="mb-0 fw-bold">Floors &amp; Parking Spots</h4>
-            <small class="text-secondary"><code>GetAllFloor</code>, <code>AddFloor</code>, <code>UpdateFloor</code> &amp; <code>DeleteFloor</code></small>
+        <section id="view-floors" class="app-section d-none">
+          <div
+            class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3"
+          >
+            <div>
+              <h4 class="mb-0 fw-bold">Floors &amp; Parking Spots</h4>
+              <small class="text-secondary"
+                ><code>GetAllFloor</code>, <code>AddFloor</code>,
+                <code>UpdateFloor</code> &amp; <code>DeleteFloor</code></small
+              >
+            </div>
+            <button
+              class="btn btn-primary btn-sm rounded-pill px-3"
+              onclick="openFloorModal()"
+            >
+              <i class="bi bi-plus-circle me-1"></i>Add New Floor
+            </button>
           </div>
-          <button class="btn btn-primary btn-sm rounded-pill px-3" onclick="openFloorModal()">
-            <i class="bi bi-plus-circle me-1"></i>Add New Floor
-          </button>
-        </div>
 
+          <div class="card glass-surface rounded-4 shadow-sm mb-4">
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Floor Name</th>
+                      <th>Building / Site</th>
+                      <th>Capacity</th>
+                      <th>Available</th>
+                      <th>Occupied</th>
+                      <th class="text-end">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="floorsManagementTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!--Visual Spot Grid Preview for Selected Floor-->
+
+          <div class="card glass-surface rounded-4 shadow-sm">
+            <div
+              class="card-header bg-transparent border-bottom d-flex align-items-center justify-content-between py-3"
+            >
+              <h6 class="mb-0 fw-bold" id="floorPreviewTitle">
+                Floor Spot Grid Preview
+              </h6>
+              <span class="badge text-bg-info"
+                >Click a floor row above to preview</span
+              >
+            </div>
+            <div class="card-body">
+              <div
+                class="d-flex flex-wrap gap-2"
+                id="floorSpotPreviewGrid"
+              ></div>
+            </div>
+          </div>
+        </section>
+
+        <!--Vehicle Logs-->
         
-
-      </section>
       </main>
     </div>
 
