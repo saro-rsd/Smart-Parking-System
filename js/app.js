@@ -118,4 +118,48 @@ const DEFAULT_DATA = {
       persistDB();
       return { result: true, message: 'Site & building created' };
     }
+
+    static async deleteSite(id) {
+      if (Config.liveMode) return this.request('POST', `/SmartParking/DeleteSite?id=${id}`);
+      DB.sites = DB.sites.filter(s => s.siteId !== Number(id));
+      persistDB();
+      return { result: true, message: 'Site deleted' };
+    }
+
+    static async addFloor(floorData) {
+      if (Config.liveMode) return this.request('POST', '/SmartParking/AddFloor', floorData);
+      DB.floors.push({
+        floorId: Date.now(),
+        buildingId: Number(floorData.buildingId),
+        floorName: floorData.floorName,
+        totalSpots: Number(floorData.totalSpots),
+        inactiveSlots: []
+      });
+      persistDB();
+      return { result: true, message: 'Floor created' };
+    }
+
+    static async deleteFloor(id) {
+      if (Config.liveMode) return this.request('POST', `/SmartParking/DeleteFloor?id=${id}`);
+      DB.floors = DB.floors.filter(f => f.floorId !== Number(id));
+      persistDB();
+      return { result: true, message: 'Floor deleted' };
+    }
+
+    static async addParking(entry) {
+      if (Config.liveMode) return this.request('POST', '/SmartParking/AddParking', entry);
+      const rec = {
+        parkingId: Date.now(),
+        ...entry,
+        inTime: new Date().toISOString(),
+        outTime: null,
+        extraCharge: 0,
+        status: 'Active'
+      };
+      DB.parkings.unshift(rec);
+      persistDB();
+      return { result: true, message: `Checked in ${rec.vehicleNo}`, data: rec };
+    }
+
+    
   }
