@@ -350,7 +350,6 @@
                     </div>
                   </div>
 
-
                   <div class="col-12 col-sm-6 col-xl-3">
                     <div
                       class="card border-0 text-white kpi-act shadow-sm h-100 rounded-4"
@@ -376,21 +375,83 @@
                     </div>
                   </div>
 
-                  
                   <!-- Middle Row: Interactive Top-Down Parking Layout + Recent Activity -->
 
                   <div class="row g-3 mb-4">
-
                     <!--Left Top-Down Parking Layout -->
                     <div class="col-12 col-lg-8">
-                        <div class="card glass-surface rounded-4 shadow-sm h-100">
-                            
-                      </div>
+                      <div class="card glass-surface rounded-4 shadow-sm h-100">
+                        <div
+                          class="card-header bg-transparent border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2 py-3"
+                        >
+                          <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-map-fill text-primary fs-5"></i>
+                            <h5 class="mb-0 fw-bold" id="overviewLayoutHeading">
+                              Parking Layout – Block A (Floor 1)
+                            </h5>
+                          </div>
+                          <div class="d-flex align-items-center gap-2">
+                            <select
+                              class="form-select form-select-sm"
+                              id="ovBuildingSelect"
+                              style="width: auto"
+                              onchange="onOverviewBuildingChange()"
+                            ></select>
+                            <select
+                              class="form-select form-select-sm"
+                              id="ovFloorSelect"
+                              style="width: auto"
+                              onchange="renderOverviewBays()"
+                            ></select>
+                            <span
+                              class="badge bg-success-subtle text-success border border-success rounded-pill"
+                            >
+                              <span class="pulse-dot me-1"></span>Live
+                            </span>
+                          </div>
+                        </div>
 
+                        <div class="card-body">
+                          <div class="lot-asphalt p-3">
+                            <div style="min-width: 620px">
+                              <!-- Row 1: Bays 01-10 -->
+                              <div
+                                class="lot-grid-row mb-3"
+                                id="ovBayRowTop"
+                              ></div>
+
+
+                              <!-- Center Roadway Lane -->
+                              <div
+                                class="d-flex align-items-center justify-content-between px-3 py-2 my-2 rounded-3 bg-secondary bg-opacity-25 border border-secondary border-opacity-25"
+                              >
+                                <span class="badge text-bg-primary"
+                                  ><i class="bi bi-box-arrow-in-right me-1"></i
+                                  >ENTRANCE</span
+                                >
+                                <span class="text-secondary small fw-semibold"
+                                  ><i class="bi bi-arrow-left-right me-2"></i
+                                  >TWO-WAY DRIVEWAY LANE</span
+                                >
+                                <span class="badge text-bg-secondary"
+                                  >EXIT<i class="bi bi-box-arrow-right ms-1"></i
+                                ></span>
+                              </div>
+
+
+                              <!-- Row 2: Bays 11-20 -->
+                              <div
+                                class="lot-grid-row mt-3"
+                                id="ovBayRowBottom"
+                              ></div>
+                            </div>
+                          </div>
+
+                          <!--Legend & Hint-->
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                
-                
-                
                 </div>
               </section>
             </main>
