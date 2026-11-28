@@ -207,10 +207,28 @@
             </button>
 
             <!--Quick Selector-->
-            <div class="input-group input-group-sm" style="width: 210px;">
-            <span class="input-group-text bg-primary text-white border-primary"><i class="bi bi-geo-alt-fill"></i></span>
-            <select class="form-select fw-semibold" id="navSiteSelect" onchange="onGlobalSiteChange(this.value)"></select></div>
+            <div class="input-group input-group-sm" style="width: 210px">
+              <span
+                class="input-group-text bg-primary text-white border-primary"
+                ><i class="bi bi-geo-alt-fill"></i
+              ></span>
+              <select
+                class="form-select fw-semibold"
+                id="navSiteSelect"
+                onchange="onGlobalSiteChange(this.value)"
+              ></select>
+            </div>
+
+            <nav aria-label="breadcrumb" class="d-none xl-d-block d-md-block ms-2">
+                <ol class="breadcrumb mb-0 small">
+                    <li class="breadcrumb-item text-secondary" id="bcClient">Nova Holdings</li>
+                    <li class="breadcrumb-item text-secondary" id="bcSite">Main Campus</li>
+                    <li class="breadcrumb-item active text-info fw-semibold" id="bcBuilding">Block A</li>
+                </ol>
+            </nav>
           </div>
+
+          
         </div>
       </nav>
     </div>
