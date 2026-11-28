@@ -1280,6 +1280,18 @@
           <h5 class="modal-title fw-bold">Register Client Operator</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
+        <form onsubmit="handleRegisterUserSubmit(event)">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Client *</label>
+              <select class="form-select" id="regUserClientSelect" required></select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Full Name *</label>
+              <input type="text" class="form-control" id="regUserName" placeholder="e.g. Kasun Jayasuriya" required />
+            </div>
+            
+        </form>
       </div>
     </div>
   </div>  
