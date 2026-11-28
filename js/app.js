@@ -52,3 +52,24 @@ const DEFAULT_DATA = {
     liveMode: localStorage.getItem('parkflow_bs5_live') === 'true',
     apiBase: localStorage.getItem('parkflow_bs5_base') || 'https://your-api-domain.com/api'
   };
+
+  /*Rest API Connect*/
+
+
+  class SmartParkingAPI {
+    static async request(method, endpoint, body = null) {
+      const opts = {
+        method,
+        headers: { 'Content-Type': 'application/json' }
+      };
+      if (body) opts.body = JSON.stringify(body);
+      const res = await fetch(`${Config.apiBase}${endpoint}`, opts);
+      if (!res.ok) throw new Error(`HTTP ${res.status}: Request failed`);
+      const payload = await res.json();
+      if (payload && typeof payload.result === 'boolean') {
+        if (!payload.result) throw new Error(payload.message || 'Operation failed');
+        return payload;
+      }
+      return { result: true, message: 'OK', data: payload };
+    }
+  }
