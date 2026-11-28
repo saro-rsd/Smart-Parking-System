@@ -517,3 +517,46 @@ function updateKPIs() {
 }
 
 
+function renderOverviewBays() {
+    State.floorId = Number(document.getElementById('ovFloorSelect').value) || State.floorId;
+    const floor = DB.floors.find(f => f.floorId === State.floorId) || DB.floors[0];
+    const activeOnFloor = DB.parkings.filter(p => p.floorId === floor.floorId && p.status === 'Active');
+    const inactiveSet = new Set(floor.inactiveSlots || []);
+
+    const rowTop = document.getElementById('ovBayRowTop');
+    const rowBot = document.getElementById('ovBayRowBottom');
+    rowTop.innerHTML = '';
+    rowBot.innerHTML = '';
+
+    const limit = Math.min(20, floor.totalSpots);
+    for (let i = 1; i <= limit; i++) {
+      const occRec = activeOnFloor.find(p => Number(p.spotNo) === i);
+      const isInactive = inactiveSet.has(i);
+      const label = String(i).padStart(2, '0');
+
+      const bay = document.createElement('div');
+      bay.className = `parking-bay d-flex flex-column align-items-center justify-content-between p-1 text-center ${
+        isInactive ? 'bay-inactive' : occRec ? 'bay-occupied' : 'bay-available'
+      }`;
+
+      bay.innerHTML = `
+        <span class="fw-bold small">${label}</span>
+        <span class="badge ${isInactive ? 'text-bg-dark' : occRec ? 'text-bg-dark' : 'bg-white text-success'}" style="font-size:0.6rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;">
+          ${isInactive ? 'OFF' : occRec ? occRec.vehicleNo : 'FREE'}
+        </span>
+      `;
+
+      bay.onclick = () => {
+        if (isInactive) {
+          showToast(`Bay ${label} is marked Inactive.`, 'secondary');
+        } else if (occRec) {
+          openCheckOutModal(occRec.parkingId);
+        } else {
+          openCheckInModal(floor.floorId, i);
+        }
+      };
+
+      if (i <= 10) rowTop.appendChild(bay);
+      else rowBot.appendChild(bay);
+    }
+  }
