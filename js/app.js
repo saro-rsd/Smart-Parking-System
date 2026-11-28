@@ -741,3 +741,33 @@ function renderLiveParkingView() {
 
 /*Sites, Floors, Logs, Reports & Clients/Users Views */
 
+function renderSitesGrid() {
+    const container = document.getElementById('sitesCardsGrid');
+    container.innerHTML = DB.sites.map(site => {
+      const client = DB.clients.find(c => c.clientId === site.clientId);
+      const blds = DB.buildings.filter(b => b.siteId === site.siteId);
+      return `
+        <div class="col-12 col-md-6 col-xl-4">
+          <div class="card glass-surface rounded-4 shadow-sm h-100">
+            <div class="card-body d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge text-bg-primary rounded-pill">${client?.clientName || 'Client'}</span>
+                  <button class="btn btn-outline-danger btn-sm rounded-circle" onclick="deleteSiteAction(${site.siteId})"><i class="bi bi-trash"></i></button>
+                </div>
+                <h5 class="fw-bold text-white mb-1">${site.siteName}</h5>
+                <p class="text-secondary small mb-3"><i class="bi bi-geo-alt me-1"></i>${site.city}</p>
+                <div class="d-flex flex-wrap gap-1">
+                  ${blds.map(b => `<span class="badge bg-primary-subtle text-info border border-primary">${b.buildingName}</span>`).join('')}
+                </div>
+              </div>
+              <div class="mt-3 pt-3 border-top d-flex justify-content-between align-items-center">
+                <small class="text-secondary">ID #${site.siteId}</small>
+                <button class="btn btn-primary btn-sm rounded-pill" onclick="onGlobalSiteChange(${site.siteId}); navigateTo('overview');">View Layout</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
