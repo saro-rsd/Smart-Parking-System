@@ -1251,7 +1251,19 @@
           <h5 class="modal-title fw-bold">Register Parking Client</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
-        
+        <form onsubmit="handleAddClientSubmit(event)">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Company / Client Name *</label>
+              <input type="text" class="form-control" id="newClientName" placeholder="e.g. Havelock City Mall" required />
+            </div>
+            <div class="mb-0">
+              <label class="form-label small fw-semibold">Operations Email *</label>
+              <input type="email" class="form-control" id="newClientEmail" placeholder="parking@havelockcity.lk" required />
+            </div>
+          </div>
+          
+        </form>
       </div>
     </div>
   </div>
