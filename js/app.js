@@ -173,5 +173,11 @@ const DEFAULT_DATA = {
       return { result: true, message: 'Vehicle exit processed', data: item };
     }
 
+    static async deleteParking(id) {
+      if (Config.liveMode) return this.request('POST', `/SmartParking/DeleteParking?id=${id}`);
+      DB.parkings = DB.parkings.filter(p => p.parkingId !== Number(id));
+      persistDB();
+      return { result: true, message: 'Parking record deleted' };
+    }
     
   }
