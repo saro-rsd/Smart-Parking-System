@@ -684,7 +684,32 @@
             </div>
           </div>
 
-          
+          <!--Active Vehicles-->
+          <div class="card glass-surface rounded-4 shadow-sm">
+            <div class="card-header bg-transparent border-bottom py-3">
+              <h5 class="mb-0 fw-bold">
+                <i class="bi bi-car-front text-warning me-2"></i>Currently
+                Occupied Vehicles (<code>GetAllActiveParking</code>)
+              </h5>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>Plate Number</th>
+                      <th>Site / Building / Floor</th>
+                      <th>Bay</th>
+                      <th>Check-In Time</th>
+                      <th>Duration</th>
+                      <th class="text-end">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="liveActiveVehiclesTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
         </section>
       </main>
     </div>
