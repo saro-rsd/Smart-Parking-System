@@ -19,4 +19,10 @@ const DEFAULT_DATA = {
       { buildingId: 3, siteId: 2, buildingName: 'North Wing' },
       { buildingId: 4, siteId: 3, buildingName: 'Tower 01' }
     ],
+    floors: [
+      { floorId: 1, buildingId: 1, floorName: 'Floor 1', totalSpots: 20, inactiveSlots: [10, 14, 20] },
+      { floorId: 2, buildingId: 1, floorName: 'Floor 2', totalSpots: 20, inactiveSlots: [19, 20] },
+      { floorId: 3, buildingId: 2, floorName: 'Ground Floor', totalSpots: 40, inactiveSlots: [5, 18] },
+      { floorId: 4, buildingId: 3, floorName: 'Basement P1', totalSpots: 40, inactiveSlots: [1, 2] }
+    ],
   };
