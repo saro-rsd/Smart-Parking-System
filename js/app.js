@@ -185,3 +185,16 @@ const DEFAULT_DATA = {
       return { result: true, data: DB.parkings };
     }
   }
+
+  /*State & Navigation*/
+
+  const State = {
+    siteId: 1,
+    buildingId: 1,
+    floorId: 1,
+    liveBayFilter: 'ALL',
+    previewFloorId: 1,
+    charts: {}
+  };
+
+  
