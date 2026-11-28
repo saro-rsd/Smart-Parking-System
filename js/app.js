@@ -831,49 +831,92 @@ function previewFloorSpots(floorId) {
   document.getElementById("floorSpotPreviewGrid").innerHTML = html;
 }
 
-
 function renderVehicleLogs() {
-    const qPlate = document.getElementById('filterLogPlate').value.trim().toLowerCase();
-    const qStatus = document.getElementById('filterLogStatus').value;
-    const qFrom = document.getElementById('filterLogFrom').value;
-    const qTo = document.getElementById('filterLogTo').value;
+  const qPlate = document
+    .getElementById("filterLogPlate")
+    .value.trim()
+    .toLowerCase();
+  const qStatus = document.getElementById("filterLogStatus").value;
+  const qFrom = document.getElementById("filterLogFrom").value;
+  const qTo = document.getElementById("filterLogTo").value;
 
-    let rows = [...DB.parkings];
-    if (qPlate) rows = rows.filter(p => p.vehicleNo.toLowerCase().includes(qPlate));
-    if (qStatus !== 'ALL') rows = rows.filter(p => p.status === qStatus);
-    if (qFrom) rows = rows.filter(p => p.inTime.slice(0, 10) >= qFrom);
-    if (qTo) rows = rows.filter(p => p.inTime.slice(0, 10) <= qTo);
+  let rows = [...DB.parkings];
+  if (qPlate)
+    rows = rows.filter((p) => p.vehicleNo.toLowerCase().includes(qPlate));
+  if (qStatus !== "ALL") rows = rows.filter((p) => p.status === qStatus);
+  if (qFrom) rows = rows.filter((p) => p.inTime.slice(0, 10) >= qFrom);
+  if (qTo) rows = rows.filter((p) => p.inTime.slice(0, 10) <= qTo);
 
-    document.getElementById('vehicleLogsTbody').innerHTML = rows.map(p => {
-      const site = DB.sites.find(s => s.siteId === p.siteId);
-      const bld = DB.buildings.find(b => b.buildingId === p.buildingId);
-      const flr = DB.floors.find(f => f.floorId === p.floorId);
-      const isAct = p.status === 'Active';
-      return `
+  document.getElementById("vehicleLogsTbody").innerHTML =
+    rows
+      .map((p) => {
+        const site = DB.sites.find((s) => s.siteId === p.siteId);
+        const bld = DB.buildings.find((b) => b.buildingId === p.buildingId);
+        const flr = DB.floors.find((f) => f.floorId === p.floorId);
+        const isAct = p.status === "Active";
+        return `
         <tr>
           <td class="fw-bold text-white">${p.vehicleNo}</td>
-          <td class="small">${site?.siteName || ''} / ${bld?.buildingName || ''} / ${flr?.floorName || ''}</td>
-          <td><span class="badge text-bg-secondary">Bay ${String(p.spotNo).padStart(2, '0')}</span></td>
+          <td class="small">${site?.siteName || ""} / ${bld?.buildingName || ""} / ${flr?.floorName || ""}</td>
+          <td><span class="badge text-bg-secondary">Bay ${String(p.spotNo).padStart(2, "0")}</span></td>
           <td class="small">${new Date(p.inTime).toLocaleString()}</td>
-          <td class="small">${p.outTime ? new Date(p.outTime).toLocaleString() : '—'}</td>
-          <td>${p.extraCharge ? `LKR ${Number(p.extraCharge).toFixed(2)}` : '—'}</td>
-          <td><span class="badge ${isAct ? 'text-bg-success' : 'text-bg-warning'}">${isAct ? 'Active' : 'Completed'}</span></td>
+          <td class="small">${p.outTime ? new Date(p.outTime).toLocaleString() : "—"}</td>
+          <td>${p.extraCharge ? `LKR ${Number(p.extraCharge).toFixed(2)}` : "—"}</td>
+          <td><span class="badge ${isAct ? "text-bg-success" : "text-bg-warning"}">${isAct ? "Active" : "Completed"}</span></td>
           <td class="text-end">
-            ${isAct ? `<button class="btn btn-warning btn-sm rounded-pill me-1 fw-semibold" onclick="openCheckOutModal(${p.parkingId})">Exit</button>` : ''}
+            ${isAct ? `<button class="btn btn-warning btn-sm rounded-pill me-1 fw-semibold" onclick="openCheckOutModal(${p.parkingId})">Exit</button>` : ""}
             <button class="btn btn-outline-danger btn-sm rounded-circle" onclick="deleteParkingAction(${p.parkingId})"><i class="bi bi-trash"></i></button>
           </td>
         </tr>
       `;
-    }).join('') || '<tr><td colspan="8" class="text-center text-secondary py-4">No matching logs found.</td></tr>';
-  }
+      })
+      .join("") ||
+    '<tr><td colspan="8" class="text-center text-secondary py-4">No matching logs found.</td></tr>';
+}
 
-  async function searchAdminParkings() {
-    await SmartParkingAPI.getAdminAllParkings({
-      vehicleNo: document.getElementById('filterLogPlate').value.trim(),
-      status: document.getElementById('filterLogStatus').value,
-      fromDate: document.getElementById('filterLogFrom').value || null,
-      toDate: document.getElementById('filterLogTo').value || null
-    });
-    renderVehicleLogs();
-    showToast('Filtered logs via GetAdminAllParkings.', 'info');
-  }
+async function searchAdminParkings() {
+  await SmartParkingAPI.getAdminAllParkings({
+    vehicleNo: document.getElementById("filterLogPlate").value.trim(),
+    status: document.getElementById("filterLogStatus").value,
+    fromDate: document.getElementById("filterLogFrom").value || null,
+    toDate: document.getElementById("filterLogTo").value || null,
+  });
+  renderVehicleLogs();
+  showToast("Filtered logs via GetAdminAllParkings.", "info");
+}
+
+function clearLogFilters() {
+  document.getElementById("filterLogPlate").value = "";
+  document.getElementById("filterLogStatus").value = "ALL";
+  document.getElementById("filterLogFrom").value = "";
+  document.getElementById("filterLogTo").value = "";
+  renderVehicleLogs();
+}
+
+function renderClientsAndUsers() {
+  document.getElementById("clientsCardsRow").innerHTML = DB.clients
+    .map(
+      (c) => `
+      <div class="col-12 col-md-6">
+        <div class="card glass-surface rounded-4 shadow-sm">
+          <div class="card-body d-flex align-items-center justify-content-between">
+            <div>
+              <h6 class="fw-bold text-white mb-1">${c.clientName}</h6>
+              <small class="text-secondary">${c.email} &bull; ID #${c.clientId}</small>
+            </div>
+            <button class="btn btn-outline-danger btn-sm rounded-circle" onclick="deleteClientAction(${c.clientId})"><i class="bi bi-trash"></i></button>
+          </div>
+        </div>
+      </div>
+    `,
+    )
+    .join("");
+
+  const uFilter = document.getElementById("usersClientFilter");
+  uFilter.innerHTML =
+    `<option value="">All Clients</option>` +
+    DB.clients
+      .map((c) => `<option value="${c.clientId}">${c.clientName}</option>`)
+      .join("");
+  renderUsersTable();
+}
