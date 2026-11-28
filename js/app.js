@@ -516,107 +516,180 @@ function updateKPIs() {
   document.getElementById("kpiActiveVehicles").textContent = DB.parkings.length;
 }
 
-
 function renderOverviewBays() {
-    State.floorId = Number(document.getElementById('ovFloorSelect').value) || State.floorId;
-    const floor = DB.floors.find(f => f.floorId === State.floorId) || DB.floors[0];
-    const activeOnFloor = DB.parkings.filter(p => p.floorId === floor.floorId && p.status === 'Active');
-    const inactiveSet = new Set(floor.inactiveSlots || []);
+  State.floorId =
+    Number(document.getElementById("ovFloorSelect").value) || State.floorId;
+  const floor =
+    DB.floors.find((f) => f.floorId === State.floorId) || DB.floors[0];
+  const activeOnFloor = DB.parkings.filter(
+    (p) => p.floorId === floor.floorId && p.status === "Active",
+  );
+  const inactiveSet = new Set(floor.inactiveSlots || []);
 
-    const rowTop = document.getElementById('ovBayRowTop');
-    const rowBot = document.getElementById('ovBayRowBottom');
-    rowTop.innerHTML = '';
-    rowBot.innerHTML = '';
+  const rowTop = document.getElementById("ovBayRowTop");
+  const rowBot = document.getElementById("ovBayRowBottom");
+  rowTop.innerHTML = "";
+  rowBot.innerHTML = "";
 
-    const limit = Math.min(20, floor.totalSpots);
-    for (let i = 1; i <= limit; i++) {
-      const occRec = activeOnFloor.find(p => Number(p.spotNo) === i);
-      const isInactive = inactiveSet.has(i);
-      const label = String(i).padStart(2, '0');
+  const limit = Math.min(20, floor.totalSpots);
+  for (let i = 1; i <= limit; i++) {
+    const occRec = activeOnFloor.find((p) => Number(p.spotNo) === i);
+    const isInactive = inactiveSet.has(i);
+    const label = String(i).padStart(2, "0");
 
-      const bay = document.createElement('div');
-      bay.className = `parking-bay d-flex flex-column align-items-center justify-content-between p-1 text-center ${
-        isInactive ? 'bay-inactive' : occRec ? 'bay-occupied' : 'bay-available'
-      }`;
+    const bay = document.createElement("div");
+    bay.className = `parking-bay d-flex flex-column align-items-center justify-content-between p-1 text-center ${
+      isInactive ? "bay-inactive" : occRec ? "bay-occupied" : "bay-available"
+    }`;
 
-      bay.innerHTML = `
+    bay.innerHTML = `
         <span class="fw-bold small">${label}</span>
-        <span class="badge ${isInactive ? 'text-bg-dark' : occRec ? 'text-bg-dark' : 'bg-white text-success'}" style="font-size:0.6rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;">
-          ${isInactive ? 'OFF' : occRec ? occRec.vehicleNo : 'FREE'}
+        <span class="badge ${isInactive ? "text-bg-dark" : occRec ? "text-bg-dark" : "bg-white text-success"}" style="font-size:0.6rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;">
+          ${isInactive ? "OFF" : occRec ? occRec.vehicleNo : "FREE"}
         </span>
       `;
 
-      bay.onclick = () => {
-        if (isInactive) {
-          showToast(`Bay ${label} is marked Inactive.`, 'secondary');
-        } else if (occRec) {
-          openCheckOutModal(occRec.parkingId);
-        } else {
-          openCheckInModal(floor.floorId, i);
-        }
-      };
+    bay.onclick = () => {
+      if (isInactive) {
+        showToast(`Bay ${label} is marked Inactive.`, "secondary");
+      } else if (occRec) {
+        openCheckOutModal(occRec.parkingId);
+      } else {
+        openCheckInModal(floor.floorId, i);
+      }
+    };
 
-      if (i <= 10) rowTop.appendChild(bay);
-      else rowBot.appendChild(bay);
-    }
+    if (i <= 10) rowTop.appendChild(bay);
+    else rowBot.appendChild(bay);
   }
+}
 
-
-  function renderRecentActivity() {
-    const listGroup = document.getElementById('recentActivityListGroup');
-    listGroup.innerHTML = DB.parkings.slice(0, 5).map(rec => {
-      const bld = DB.buildings.find(b => b.buildingId === rec.buildingId);
-      const flr = DB.floors.find(f => f.floorId === rec.floorId);
-      const isIn = rec.status === 'Active';
-      const ts = new Date(isIn ? rec.inTime : (rec.outTime || rec.inTime));
+function renderRecentActivity() {
+  const listGroup = document.getElementById("recentActivityListGroup");
+  listGroup.innerHTML = DB.parkings
+    .slice(0, 5)
+    .map((rec) => {
+      const bld = DB.buildings.find((b) => b.buildingId === rec.buildingId);
+      const flr = DB.floors.find((f) => f.floorId === rec.floorId);
+      const isIn = rec.status === "Active";
+      const ts = new Date(isIn ? rec.inTime : rec.outTime || rec.inTime);
 
       return `
         <li class="list-group-item bg-transparent d-flex align-items-center justify-content-between gap-2 py-2 px-3">
           <div class="d-flex align-items-center gap-2 min-w-0">
-            <span class="badge ${isIn ? 'text-bg-primary' : 'text-bg-warning'} p-2 rounded-3">
+            <span class="badge ${isIn ? "text-bg-primary" : "text-bg-warning"} p-2 rounded-3">
               <i class="bi bi-car-front-fill"></i>
             </span>
             <div class="min-w-0">
               <div class="fw-bold text-white small text-truncate">${rec.vehicleNo}</div>
               <div class="text-secondary" style="font-size:0.74rem;">
-                ${bld ? bld.buildingName : 'Block A'} &bull; ${flr ? flr.floorName : 'Floor 1'} (Bay ${String(rec.spotNo).padStart(2, '0')})
+                ${bld ? bld.buildingName : "Block A"} &bull; ${flr ? flr.floorName : "Floor 1"} (Bay ${String(rec.spotNo).padStart(2, "0")})
               </div>
             </div>
           </div>
           <div class="text-end flex-shrink-0">
-            <span class="badge ${isIn ? 'text-bg-success' : 'text-bg-warning'}">${isIn ? 'Check-In' : 'Check-Out'}</span>
-            <div class="text-secondary mt-1" style="font-size:0.68rem;">${ts.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>
+            <span class="badge ${isIn ? "text-bg-success" : "text-bg-warning"}">${isIn ? "Check-In" : "Check-Out"}</span>
+            <div class="text-secondary mt-1" style="font-size:0.68rem;">${ts.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</div>
           </div>
         </li>
       `;
-    }).join('');
+    })
+    .join("");
+}
+
+/* Live Parking View */
+
+function initLiveFilters() {
+  const cSel = document.getElementById("liveClientFilter");
+  cSel.innerHTML = DB.clients
+    .map((c) => `<option value="${c.clientId}">${c.clientName}</option>`)
+    .join("");
+  onLiveCascade("client");
+}
+
+function onLiveCascade(level) {
+  const cId = Number(document.getElementById("liveClientFilter").value);
+  const sSel = document.getElementById("liveSiteFilter");
+  const bSel = document.getElementById("liveBuildingFilter");
+  const fSel = document.getElementById("liveFloorFilter");
+
+  if (level === "client") {
+    const sites = DB.sites.filter((s) => s.clientId === cId);
+    sSel.innerHTML = sites
+      .map((s) => `<option value="${s.siteId}">${s.siteName}</option>`)
+      .join("");
   }
-
-  /* Live Parking View */
-
-  function initLiveFilters() {
-    const cSel = document.getElementById('liveClientFilter');
-    cSel.innerHTML = DB.clients.map(c => `<option value="${c.clientId}">${c.clientName}</option>`).join('');
-    onLiveCascade('client');
+  if (level === "client" || level === "site") {
+    const sId = Number(sSel.value);
+    const blds = DB.buildings.filter((b) => b.siteId === sId);
+    bSel.innerHTML = blds
+      .map((b) => `<option value="${b.buildingId}">${b.buildingName}</option>`)
+      .join("");
   }
+  const bId = Number(bSel.value);
+  const flrs = DB.floors.filter((f) => f.buildingId === bId);
+  fSel.innerHTML = flrs
+    .map((f) => `<option value="${f.floorId}">${f.floorName}</option>`)
+    .join("");
+  renderLiveParkingView();
+}
 
-  function onLiveCascade(level) {
-    const cId = Number(document.getElementById('liveClientFilter').value);
-    const sSel = document.getElementById('liveSiteFilter');
-    const bSel = document.getElementById('liveBuildingFilter');
-    const fSel = document.getElementById('liveFloorFilter');
+function setLiveBayFilter(status, btn) {
+  State.liveBayFilter = status;
+  document.querySelectorAll("#liveStatusFilterGroup .btn").forEach((b) => {
+    b.classList.remove("active", "btn-primary");
+    if (b.dataset.status === "ALL") b.classList.add("btn-outline-primary");
+  });
+  btn.classList.remove("btn-outline-primary");
+  btn.classList.add("active", "btn-primary");
+  renderLiveParkingView();
+}
 
-    if (level === 'client') {
-      const sites = DB.sites.filter(s => s.clientId === cId);
-      sSel.innerHTML = sites.map(s => `<option value="${s.siteId}">${s.siteName}</option>`).join('');
+
+function renderLiveParkingView() {
+    const fId = Number(document.getElementById('liveFloorFilter').value);
+    const floor = DB.floors.find(f => f.floorId === fId);
+    const grid = document.getElementById('liveFloorBayCards');
+    if (!floor) {
+      grid.innerHTML = '<div class="col-12 text-secondary">No floor available.</div>';
+      return;
     }
-    if (level === 'client' || level === 'site') {
-      const sId = Number(sSel.value);
-      const blds = DB.buildings.filter(b => b.siteId === sId);
-      bSel.innerHTML = blds.map(b => `<option value="${b.buildingId}">${b.buildingName}</option>`).join('');
+
+    const active = DB.parkings.filter(p => p.floorId === fId && p.status === 'Active');
+    const inactiveSet = new Set(floor.inactiveSlots || []);
+    let cardsHtml = '';
+    let shown = 0;
+
+    for (let i = 1; i <= floor.totalSpots; i++) {
+      const rec = active.find(p => Number(p.spotNo) === i);
+      const isInact = inactiveSet.has(i);
+      const status = isInact ? 'INACTIVE' : rec ? 'OCCUPIED' : 'AVAILABLE';
+      if (State.liveBayFilter !== 'ALL' && State.liveBayFilter !== status) continue;
+      shown++;
+      const num = String(i).padStart(2, '0');
+
+      cardsHtml += `
+        <div class="col-6 col-sm-4 col-md-3 col-xl-2">
+          <div class="card h-100 rounded-3 border ${
+            status === 'AVAILABLE' ? 'border-success bg-success bg-opacity-10' :
+            status === 'OCCUPIED' ? 'border-warning bg-warning bg-opacity-10' : 'border-secondary bg-secondary bg-opacity-10'
+          }">
+            <div class="card-body p-2 text-center d-flex flex-column justify-content-between">
+              <div>
+                <div class="fw-bold">Bay ${num}</div>
+                <span class="badge ${status === 'AVAILABLE' ? 'text-bg-success' : status === 'OCCUPIED' ? 'text-bg-warning' : 'text-bg-secondary'} my-1">
+                  ${status}
+                </span>
+                <div class="small fw-semibold text-truncate">${rec ? rec.vehicleNo : isInact ? 'Maintenance' : 'Open'}</div>
+              </div>
+              ${status === 'AVAILABLE'
+                ? `<button class="btn btn-success btn-sm rounded-pill mt-2" onclick="openCheckInModal(${floor.floorId}, ${i})">Park</button>`
+                : status === 'OCCUPIED'
+                ? `<button class="btn btn-warning btn-sm rounded-pill mt-2 fw-semibold" onclick="openCheckOutModal(${rec.parkingId})">Exit</button>`
+                : ''}
+            </div>
+          </div>
+        </div>
+      `;
     }
-    const bId = Number(bSel.value);
-    const flrs = DB.floors.filter(f => f.buildingId === bId);
-    fSel.innerHTML = flrs.map(f => `<option value="${f.floorId}">${f.floorName}</option>`).join('');
-    renderLiveParkingView();
-  }
+    
