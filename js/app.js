@@ -737,3 +737,7 @@ function renderLiveParkingView() {
       .join("") ||
     '<tr><td colspan="6" class="text-center text-secondary py-3">No active parked vehicles.</td></tr>';
 }
+
+
+/*Sites, Floors, Logs, Reports & Clients/Users Views */
+
