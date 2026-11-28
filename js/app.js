@@ -179,5 +179,9 @@ const DEFAULT_DATA = {
       persistDB();
       return { result: true, message: 'Parking record deleted' };
     }
-    
+
+    static async getAdminAllParkings(filters) {
+      if (Config.liveMode) return this.request('POST', '/SmartParking/GetAdminAllParkings', filters);
+      return { result: true, data: DB.parkings };
+    }
   }
