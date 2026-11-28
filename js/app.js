@@ -1153,122 +1153,165 @@ async function handleOperatorLogin(e) {
 /*API Configuration*/
 
 function syncSettingsUI() {
-    document.getElementById('liveModeSwitch').checked = Config.liveMode;
-    document.getElementById('apiBaseUrlField').value = Config.apiBase;
-    document.getElementById('sidebarModeBadge').textContent = Config.liveMode ? 'Live API' : 'Sandbox';
-    document.getElementById('miniStatusModeTitle').textContent = Config.liveMode
-      ? `Live API (${Config.apiBase})`
-      : 'Sandbox Demo Mode';
+  document.getElementById("liveModeSwitch").checked = Config.liveMode;
+  document.getElementById("apiBaseUrlField").value = Config.apiBase;
+  document.getElementById("sidebarModeBadge").textContent = Config.liveMode
+    ? "Live API"
+    : "Sandbox";
+  document.getElementById("miniStatusModeTitle").textContent = Config.liveMode
+    ? `Live API (${Config.apiBase})`
+    : "Sandbox Demo Mode";
+}
+
+function saveApiConfiguration() {
+  Config.liveMode = document.getElementById("liveModeSwitch").checked;
+  Config.apiBase = document
+    .getElementById("apiBaseUrlField")
+    .value.trim()
+    .replace(/\/$/, "");
+  localStorage.setItem("parkflow_bs5_live", Config.liveMode);
+  localStorage.setItem("parkflow_bs5_base", Config.apiBase);
+  syncSettingsUI();
+  bootstrap.Modal.getInstance(
+    document.getElementById("apiSettingsModal"),
+  ).hide();
+  showToast(
+    Config.liveMode
+      ? "Switched to Live REST API Mode"
+      : "Switched to Sandbox Demo Mode",
+    "info",
+  );
+  refreshUI();
+}
+
+function resetSandboxData() {
+  DB = JSON.parse(JSON.stringify(DEFAULT_DATA));
+  persistDB();
+  bootstrap.Modal.getInstance(
+    document.getElementById("apiSettingsModal"),
+  ).hide();
+  showToast("Demo dataset restored to defaults.", "success");
+  refreshUI();
+}
+
+/*Charts & Reports*/
+
+function initCharts() {
+  Chart.defaults.color = "#94a3b8";
+  Chart.defaults.borderColor = "rgba(148, 163, 184, 0.14)";
+
+  const c1 = document.getElementById("overviewOccupancyChart");
+  if (c1) {
+    State.charts.overview = new Chart(c1, {
+      type: "bar",
+      data: {
+        labels: ["12AM", "4AM", "8AM", "12PM", "4PM", "8PM", "12AM"],
+        datasets: [
+          {
+            type: "line",
+            label: "Occupancy %",
+            data: [35, 38, 68, 84, 92, 74, 48],
+            borderColor: "#3b82f6",
+            backgroundColor: "#3b82f6",
+            borderWidth: 3,
+            tension: 0.4,
+          },
+          {
+            type: "bar",
+            label: "Available Spots",
+            data: [78, 74, 48, 32, 24, 42, 68],
+            backgroundColor: "rgba(37, 99, 235, 0.35)",
+            borderRadius: 6,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: { y: { beginAtZero: true, max: 100 } },
+      },
+    });
   }
 
-  function saveApiConfiguration() {
-    Config.liveMode = document.getElementById('liveModeSwitch').checked;
-    Config.apiBase = document.getElementById('apiBaseUrlField').value.trim().replace(/\/$/, '');
-    localStorage.setItem('parkflow_bs5_live', Config.liveMode);
-    localStorage.setItem('parkflow_bs5_base', Config.apiBase);
-    syncSettingsUI();
-    bootstrap.Modal.getInstance(document.getElementById('apiSettingsModal')).hide();
-    showToast(Config.liveMode ? 'Switched to Live REST API Mode' : 'Switched to Sandbox Demo Mode', 'info');
-    refreshUI();
+  const c2 = document.getElementById("reportSiteChart");
+  if (c2) {
+    State.charts.sites = new Chart(c2, {
+      type: "bar",
+      data: { labels: [], datasets: [] },
+      options: { responsive: true, maintainAspectRatio: false },
+    });
   }
 
-  function resetSandboxData() {
-    DB = JSON.parse(JSON.stringify(DEFAULT_DATA));
-    persistDB();
-    bootstrap.Modal.getInstance(document.getElementById('apiSettingsModal')).hide();
-    showToast('Demo dataset restored to defaults.', 'success');
-    refreshUI();
+  const c3 = document.getElementById("reportDonutChart");
+  if (c3) {
+    State.charts.donut = new Chart(c3, {
+      type: "doughnut",
+      data: {
+        labels: ["Available", "Occupied", "Inactive"],
+        datasets: [
+          {
+            data: [0, 0, 0],
+            backgroundColor: ["#10b981", "#f59e0b", "#64748b"],
+            borderWidth: 0,
+          },
+        ],
+      },
+      options: { responsive: true, maintainAspectRatio: false, cutout: "65%" },
+    });
   }
+}
 
-
-  /*Charts & Reports*/
-
-  function initCharts() {
-    Chart.defaults.color = '#94a3b8';
-    Chart.defaults.borderColor = 'rgba(148, 163, 184, 0.14)';
-
-    const c1 = document.getElementById('overviewOccupancyChart');
-    if (c1) {
-      State.charts.overview = new Chart(c1, {
-        type: 'bar',
-        data: {
-          labels: ['12AM', '4AM', '8AM', '12PM', '4PM', '8PM', '12AM'],
-          datasets: [
-            {
-              type: 'line',
-              label: 'Occupancy %',
-              data: [35, 38, 68, 84, 92, 74, 48],
-              borderColor: '#3b82f6',
-              backgroundColor: '#3b82f6',
-              borderWidth: 3,
-              tension: 0.4
-            },
-            {
-              type: 'bar',
-              label: 'Available Spots',
-              data: [78, 74, 48, 32, 24, 42, 68],
-              backgroundColor: 'rgba(37, 99, 235, 0.35)',
-              borderRadius: 6
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: { y: { beginAtZero: true, max: 100 } }
-        }
-      });
-    }
-
-    const c2 = document.getElementById('reportSiteChart');
-    if (c2) {
-      State.charts.sites = new Chart(c2, {
-        type: 'bar',
-        data: { labels: [], datasets: [] },
-        options: { responsive: true, maintainAspectRatio: false }
-      });
-    }
-
-    const c3 = document.getElementById('reportDonutChart');
-    if (c3) {
-      State.charts.donut = new Chart(c3, {
-        type: 'doughnut',
-        data: {
-          labels: ['Available', 'Occupied', 'Inactive'],
-          datasets: [{ data: [0, 0, 0], backgroundColor: ['#10b981', '#f59e0b', '#64748b'], borderWidth: 0 }]
-        },
-        options: { responsive: true, maintainAspectRatio: false, cutout: '65%' }
-      });
-    }
+function updateOverviewChart() {
+  if (!State.charts.overview) return;
+  const range = document.getElementById("chartRangeFilter").value;
+  if (range === "7d") {
+    State.charts.overview.data.labels = [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun",
+    ];
+    State.charts.overview.data.datasets[0].data = [72, 81, 86, 89, 94, 60, 45];
+    State.charts.overview.data.datasets[1].data = [44, 34, 28, 22, 16, 56, 72];
+  } else {
+    State.charts.overview.data.labels = [
+      "12AM",
+      "4AM",
+      "8AM",
+      "12PM",
+      "4PM",
+      "8PM",
+      "12AM",
+    ];
+    State.charts.overview.data.datasets[0].data = [35, 38, 68, 84, 92, 74, 48];
+    State.charts.overview.data.datasets[1].data = [78, 74, 48, 32, 24, 42, 68];
   }
+  State.charts.overview.update();
+}
 
+function updateReportsView() {
+  const tbody = document.getElementById("reportSummaryTbody");
+  const siteLabels = [];
+  const capData = [];
+  const occData = [];
 
-  function updateOverviewChart() {
-    if (!State.charts.overview) return;
-    const range = document.getElementById('chartRangeFilter').value;
-    if (range === '7d') {
-      State.charts.overview.data.labels = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-      State.charts.overview.data.datasets[0].data = [72, 81, 86, 89, 94, 60, 45];
-      State.charts.overview.data.datasets[1].data = [44, 34, 28, 22, 16, 56, 72];
-    } else {
-      State.charts.overview.data.labels = ['12AM', '4AM', '8AM', '12PM', '4PM', '8PM', '12AM'];
-      State.charts.overview.data.datasets[0].data = [35, 38, 68, 84, 92, 74, 48];
-      State.charts.overview.data.datasets[1].data = [78, 74, 48, 32, 24, 42, 68];
-    }
-    State.charts.overview.update();
-  }
-
-  function updateReportsView() {
-    const tbody = document.getElementById('reportSummaryTbody');
-    const siteLabels = [];
-    const capData = [];
-    const occData = [];
-
-    tbody.innerHTML = DB.sites.map(site => {
-      const siteBldIds = DB.buildings.filter(b => b.siteId === site.siteId).map(b => b.buildingId);
-      const cap = DB.floors.filter(f => siteBldIds.includes(f.buildingId)).reduce((s, f) => s + f.totalSpots, 0);
-      const occ = DB.parkings.filter(p => p.siteId === site.siteId && p.status === 'Active').length;
-      const rev = DB.parkings.filter(p => p.siteId === site.siteId).reduce((s, p) => s + Number(p.extraCharge || 0), 0);
+  tbody.innerHTML = DB.sites
+    .map((site) => {
+      const siteBldIds = DB.buildings
+        .filter((b) => b.siteId === site.siteId)
+        .map((b) => b.buildingId);
+      const cap = DB.floors
+        .filter((f) => siteBldIds.includes(f.buildingId))
+        .reduce((s, f) => s + f.totalSpots, 0);
+      const occ = DB.parkings.filter(
+        (p) => p.siteId === site.siteId && p.status === "Active",
+      ).length;
+      const rev = DB.parkings
+        .filter((p) => p.siteId === site.siteId)
+        .reduce((s, p) => s + Number(p.extraCharge || 0), 0);
       const pct = cap ? Math.round((occ / cap) * 100) : 0;
 
       siteLabels.push(site.siteName);
@@ -1284,36 +1327,91 @@ function syncSettingsUI() {
           <td class="text-success fw-semibold">LKR ${rev.toFixed(2)}</td>
         </tr>
       `;
-    }).join('');
+    })
+    .join("");
 
-    if (State.charts.sites) {
-      State.charts.sites.data.labels = siteLabels;
-      State.charts.sites.data.datasets = [
-        { label: 'Total Spots', data: capData, backgroundColor: '#2563eb', borderRadius: 6 },
-        { label: 'Occupied', data: occData, backgroundColor: '#f59e0b', borderRadius: 6 }
-      ];
-      State.charts.sites.update();
-    }
-
-    if (State.charts.donut) {
-      const total = DB.floors.reduce((s, f) => s + f.totalSpots, 0);
-      const inact = DB.floors.reduce((s, f) => s + (f.inactiveSlots?.length || 0), 0);
-      const occ = DB.parkings.filter(p => p.status === 'Active').length;
-      State.charts.donut.data.datasets[0].data = [Math.max(0, total - occ - inact), occ, inact];
-      State.charts.donut.update();
-    }
+  if (State.charts.sites) {
+    State.charts.sites.data.labels = siteLabels;
+    State.charts.sites.data.datasets = [
+      {
+        label: "Total Spots",
+        data: capData,
+        backgroundColor: "#2563eb",
+        borderRadius: 6,
+      },
+      {
+        label: "Occupied",
+        data: occData,
+        backgroundColor: "#f59e0b",
+        borderRadius: 6,
+      },
+    ];
+    State.charts.sites.update();
   }
 
-  function downloadReportCSV() {
-    const header = ['ParkingID', 'VehicleNo', 'SpotNo', 'InTime', 'OutTime', 'ExtraCharge', 'Status'];
-    const lines = [header.join(',')];
-    DB.parkings.forEach(p => {
-      lines.push([p.parkingId, p.vehicleNo, p.spotNo, p.inTime, p.outTime || '', p.extraCharge, p.status].join(','));
-    });
-    const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `parkflow-audit-${new Date().toISOString().slice(0, 10)}.csv`;
-    a.click();
-    showToast('CSV report downloaded.', 'success');
+  if (State.charts.donut) {
+    const total = DB.floors.reduce((s, f) => s + f.totalSpots, 0);
+    const inact = DB.floors.reduce(
+      (s, f) => s + (f.inactiveSlots?.length || 0),
+      0,
+    );
+    const occ = DB.parkings.filter((p) => p.status === "Active").length;
+    State.charts.donut.data.datasets[0].data = [
+      Math.max(0, total - occ - inact),
+      occ,
+      inact,
+    ];
+    State.charts.donut.update();
   }
+}
+
+function downloadReportCSV() {
+  const header = [
+    "ParkingID",
+    "VehicleNo",
+    "SpotNo",
+    "InTime",
+    "OutTime",
+    "ExtraCharge",
+    "Status",
+  ];
+  const lines = [header.join(",")];
+  DB.parkings.forEach((p) => {
+    lines.push(
+      [
+        p.parkingId,
+        p.vehicleNo,
+        p.spotNo,
+        p.inTime,
+        p.outTime || "",
+        p.extraCharge,
+        p.status,
+      ].join(","),
+    );
+  });
+  const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `parkflow-audit-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  showToast("CSV report downloaded.", "success");
+}
+
+/*Toast Notification*/
+
+function showToast(msg, variant = "primary") {
+  const stack = document.getElementById("toastStack");
+  const el = document.createElement("div");
+  el.className = `toast align-items-center text-bg-${variant} border-0`;
+  el.setAttribute("role", "alert");
+  el.innerHTML = `
+      <div class="d-flex">
+        <div class="toast-body fw-medium">${msg}</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    `;
+  stack.appendChild(el);
+  const toast = new bootstrap.Toast(el, { delay: 3000 });
+  toast.show();
+  el.addEventListener("hidden.bs.toast", () => el.remove());
+}
