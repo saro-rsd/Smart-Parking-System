@@ -920,3 +920,24 @@ function renderClientsAndUsers() {
       .join("");
   renderUsersTable();
 }
+
+
+function renderUsersTable() {
+    const cId = document.getElementById('usersClientFilter').value;
+    const list = DB.users.filter(u => !cId || u.clientId === Number(cId));
+    document.getElementById('usersListTbody').innerHTML = list.map(u => {
+      const client = DB.clients.find(c => c.clientId === u.clientId);
+      return `
+        <tr>
+          <td>#${u.userId}</td>
+          <td class="fw-bold text-white">${u.fullName}</td>
+          <td class="small text-secondary">${u.emailId}</td>
+          <td>${client?.clientName || '—'}</td>
+          <td><span class="badge text-bg-primary">${u.role || 'Operator'}</span></td>
+          <td class="text-end">
+            <button class="btn btn-outline-danger btn-sm rounded-circle" onclick="deleteUserAction(${u.userId})"><i class="bi bi-trash"></i></button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
