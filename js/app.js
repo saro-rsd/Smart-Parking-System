@@ -1303,3 +1303,17 @@ function syncSettingsUI() {
       State.charts.donut.update();
     }
   }
+
+  function downloadReportCSV() {
+    const header = ['ParkingID', 'VehicleNo', 'SpotNo', 'InTime', 'OutTime', 'ExtraCharge', 'Status'];
+    const lines = [header.join(',')];
+    DB.parkings.forEach(p => {
+      lines.push([p.parkingId, p.vehicleNo, p.spotNo, p.inTime, p.outTime || '', p.extraCharge, p.status].join(','));
+    });
+    const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `parkflow-audit-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    showToast('CSV report downloaded.', 'success');
+  }
