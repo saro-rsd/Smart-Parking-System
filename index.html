@@ -574,9 +574,72 @@
 
         <!--Live Parking-->
         <section id="view-live" class="app-section d-none">
-            <div class="card glass-surface rounded-4 shadow-sm mb-4">
-                
+          <div class="card glass-surface rounded-4 shadow-sm mb-4">
+            <div
+              class="card-header bg-transparent border-bottom d-flex flex-wrap align-items-center justify-content-between gap-2 py-3"
+            >
+              <div>
+                <h4 class="mb-0 fw-bold">Live Parking Floor Control</h4>
+                <small class="text-secondary"
+                  >Cascading hierarchy filters mapped to
+                  <code>GetAllClients</code>, <code>GetSitesByClientId</code>,
+                  <code>GetBuildingBySiteId</code> &amp;
+                  <code>GetFloorsByBuildingId</code></small
+                >
+              </div>
+              <button
+                class="btn btn-primary btn-sm rounded-pill px-3"
+                onclick="openCheckInModal()"
+              >
+                <i class="bi bi-plus-circle me-1"></i>New Check-In
+              </button>
             </div>
+
+            <div class="card-body">
+              <div class="row g-2 mb-3">
+                <div class="col-12 col-sm-6 col-md-3">
+                  <label class="form-label small text-secondary mb-1"
+                    >Client</label
+                  >
+                  <select
+                    class="form-select form-select-sm"
+                    id="liveClientFilter"
+                    onchange="onLiveCascade('client')"
+                  ></select>
+                </div>
+                <div class="col-12 col-sm-6 col-md-3">
+                  <label class="form-label small text-secondary mb-1"
+                    >Site</label
+                  >
+                  <select
+                    class="form-select form-select-sm"
+                    id="liveSiteFilter"
+                    onchange="onLiveCascade('site')"
+                  ></select>
+                </div>
+                <div class="col-12 col-sm-6 col-md-3">
+                  <label class="form-label small text-secondary mb-1"
+                    >Building</label
+                  >
+                  <select
+                    class="form-select form-select-sm"
+                    id="liveBuildingFilter"
+                    onchange="onLiveCascade('building')"
+                  ></select>
+                </div>
+                <div class="col-12 col-sm-6 col-md-3">
+                  <label class="form-label small text-secondary mb-1"
+                    >Floor</label
+                  >
+                  <select
+                    class="form-select form-select-sm"
+                    id="liveFloorFilter"
+                    onchange="renderLiveParkingView()"
+                  ></select>
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
       </main>
     </div>
