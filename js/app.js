@@ -591,3 +591,32 @@ function renderOverviewBays() {
       `;
     }).join('');
   }
+
+  /* Live Parking View */
+
+  function initLiveFilters() {
+    const cSel = document.getElementById('liveClientFilter');
+    cSel.innerHTML = DB.clients.map(c => `<option value="${c.clientId}">${c.clientName}</option>`).join('');
+    onLiveCascade('client');
+  }
+
+  function onLiveCascade(level) {
+    const cId = Number(document.getElementById('liveClientFilter').value);
+    const sSel = document.getElementById('liveSiteFilter');
+    const bSel = document.getElementById('liveBuildingFilter');
+    const fSel = document.getElementById('liveFloorFilter');
+
+    if (level === 'client') {
+      const sites = DB.sites.filter(s => s.clientId === cId);
+      sSel.innerHTML = sites.map(s => `<option value="${s.siteId}">${s.siteName}</option>`).join('');
+    }
+    if (level === 'client' || level === 'site') {
+      const sId = Number(sSel.value);
+      const blds = DB.buildings.filter(b => b.siteId === sId);
+      bSel.innerHTML = blds.map(b => `<option value="${b.buildingId}">${b.buildingName}</option>`).join('');
+    }
+    const bId = Number(bSel.value);
+    const flrs = DB.floors.filter(f => f.buildingId === bId);
+    fSel.innerHTML = flrs.map(f => `<option value="${f.floorId}">${f.floorName}</option>`).join('');
+    renderLiveParkingView();
+  }
