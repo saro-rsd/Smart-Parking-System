@@ -1214,7 +1214,14 @@
           <h5 class="modal-title fw-bold">Add Parking Floor</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
         </div>
-        
+        <form onsubmit="handleAddFloorSubmit(event)">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Building *</label>
+              <select class="form-select" id="floorBuildingSelect" required></select>
+            </div>
+            
+        </form>
       </div>
     </div>
   </div>
