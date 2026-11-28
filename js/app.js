@@ -161,5 +161,17 @@ const DEFAULT_DATA = {
       return { result: true, message: `Checked in ${rec.vehicleNo}`, data: rec };
     }
 
+    static async marExit(exitPayload) {
+      if (Config.liveMode) return this.request('POST', '/SmartParking/MarExit', exitPayload);
+      const item = DB.parkings.find(p => p.parkingId === Number(exitPayload.parkingId));
+      if (item) {
+        item.outTime = new Date().toISOString();
+        item.extraCharge = Number(exitPayload.extraCharge || 0);
+        item.status = 'Completed';
+        persistDB();
+      }
+      return { result: true, message: 'Vehicle exit processed', data: item };
+    }
+
     
   }
