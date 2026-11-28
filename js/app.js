@@ -8,5 +8,9 @@ const DEFAULT_DATA = {
       { userId: 102, clientId: 1, fullName: 'Nimal Perera', emailId: 'nimal@novaholdings.lk', role: 'Gate Supervisor' },
       { userId: 103, clientId: 2, fullName: 'Dilani Silva', emailId: 'dilani@orionpark.lk', role: 'Site Manager' }
     ],
-
+    sites: [
+      { siteId: 1, clientId: 1, siteName: 'Main Campus', city: 'Colombo 03' },
+      { siteId: 2, clientId: 1, siteName: 'City Tower Annex', city: 'Colombo 02' },
+      { siteId: 3, clientId: 2, siteName: 'Orion Innovation Hub', city: 'Colombo 09' }
+    ],
   };
