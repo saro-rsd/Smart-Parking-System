@@ -1074,7 +1074,33 @@
               data-bs-dismiss="modal"
             ></button>
           </div>
-          
+
+          <form onsubmit="handleCheckInSubmit(event)">
+            <div class="modal-body">
+                <div class="mb-3">
+              <label class="form-label small fw-semibold">Vehicle Plate Number *</label>
+              <input type="text" class="form-control text-uppercase fw-bold" id="ciPlateInput" placeholder="e.g. WP CBA 1234" required />
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label class="form-label small fw-semibold">Floor *</label>
+                <select class="form-select" id="ciFloorSelect" onchange="populateCheckInSpots()" required></select>
+              </div>
+              <div class="col-6">
+                <label class="form-label small fw-semibold">Available Bay *</label>
+                <select class="form-select" id="ciSpotSelect" required></select>
+              </div>
+            </div>
+            <div class="mb-0">
+              <label class="form-label small fw-semibold">Vehicle Category</label>
+              <select class="form-select" id="ciTypeSelect">
+                <option value="Car">Car / SUV</option>
+                <option value="EV">Electric Vehicle (EV)</option>
+                <option value="Van">Van / MPV</option>
+              </select>
+            </div>
+            
+          </form>
         </div>
       </div>
     </div>
